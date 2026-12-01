@@ -52,7 +52,7 @@ export class I18n {
   #listItem(value) {
     if (!value?.entry) return this.#value(value);
     const hint = this.hint(...value.entry).replace(/\.$/, '');
-    return hint ? `${this.name(...value.entry)} — ${hint}` : this.name(...value.entry);
+    return hint ? `${this.name(...value.entry)} (${hint})` : this.name(...value.entry);
   }
 }
 

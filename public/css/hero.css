@@ -1,0 +1,82 @@
+/* La caverne */
+.hero { background: url(/scene.svg) center bottom / cover no-repeat, #1d3550; padding-bottom: 30px; min-height: 240px; }
+.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 24px; }
+.top h1 { font-size: 1.3rem; margin-right: auto; text-shadow: 0 1px 8px var(--nuit); }
+.live { display: flex; align-items: center; gap: .6em; font-size: var(--t-doux); margin-right: 6px; text-shadow: 0 1px 6px var(--nuit); }
+.dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--cendre); }
+.dot.on { background: #f4fbff; border-color: #f4fbff; box-shadow: 0 0 9px 1px #bfe2ffb3; }
+.dot.off { border-color: var(--infection); }
+#gameBanner { padding-top: 14px; overflow-wrap: anywhere; }
+
+/* Le compte et ses 112 âmes */
+.completion { display: grid; justify-items: center; text-align: center; margin-top: 2px; }
+.completion .ornament { width: 270px; margin-bottom: 2px; }
+.count { font: 500 clamp(4.2rem, 3rem + 3vw, 6rem)/.95 var(--titre); font-variant-numeric: lining-nums; text-shadow: 0 0 30px #cfe9ff99, 0 0 80px #8fc4ee80; }
+.souls { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 11px; max-width: 1240px; margin-top: 10px; }
+.souls button { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 6px; background: none; border: 0; padding: 4px 2px; border-radius: 4px; max-width: 100%; }
+.souls button:hover .soul { transform: scale(1.25); }
+.souls .soul { transition: transform .15s; }
+.souls.intro .soul.done { animation: light .6s calc(var(--i) * 8ms) backwards ease-out; }
+.souls .soul.fresh { animation: fresh 2s ease-out; }
+@keyframes light { from { background: transparent; box-shadow: none; border-color: var(--trait); } }
+@keyframes fresh { 0%, 35% { transform: scale(1.9); box-shadow: 0 0 26px 8px #bfe2ff; } }
+.readout { min-height: 1.6em; margin-top: 8px; font: 600 1.3rem/1.3 var(--voix); font-variant-numeric: lining-nums; font-style: italic; text-shadow: 0 1px 8px var(--nuit); }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 28px; }
+.key { display: inline-flex; align-items: center; gap: 10px; }
+.completion-note { margin-top: 2px; color: #c6d5e0; font-size: var(--t-fin); text-shadow: 0 1px 6px var(--nuit); }
+
+/* Maintenant, ensuite */
+.goals { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 30px 60px; margin-top: 24px; text-shadow: 0 1px 8px #070c14e6; }
+.goals h2 { font-size: 1.12rem; color: #c6d5e0; margin-bottom: 14px; }
+.now-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 28px; align-items: start; }
+.lantern { position: relative; width: 132px; height: 132px; display: grid; place-items: center; isolation: isolate; }
+.lantern::before { content: ""; position: absolute; inset: -66px; z-index: -1; border-radius: 50%; background: radial-gradient(#eef9ff5c, #9ccbee2b 38%, transparent 68%); animation: breathe 7s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .72; } }
+.lantern .big { width: 108px; height: 108px; object-fit: contain; }
+.goal-name { font: 500 clamp(1.5rem, 1.15rem + 1vw, 2.05rem)/1.15 var(--titre); text-wrap: balance; }
+.goal-where { color: #c6d5e0; margin-top: 4px; }
+.goal-hint { font: 600 1.3rem/1.28 var(--voix); font-variant-numeric: lining-nums; margin-top: 8px; max-width: 52ch; }
+.goal-facts { margin-top: 6px; }
+.goals .soft { color: #c6d5e0; }
+.goal-actions { margin-top: 12px; }
+.trip-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.trip-row .ic { width: 44px; height: 44px; }
+.more-tips summary { cursor: pointer; width: fit-content; margin-top: 4px; font-size: var(--t-doux); }
+.more-tips .tips { margin-top: 4px; }
+.tips { margin-top: 12px; display: grid; gap: 4px; max-width: 64ch; color: #c6d5e0; font-size: var(--t-doux); }
+.after li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 14px; align-items: start; }
+.after li + li { margin-top: 9px; }
+.after .name { font-weight: 500; }
+.after .soft { grid-column: 2; line-height: 1.32; }
+.after .li-map { grid-column: 3; grid-row: 1; }
+.after .ic { width: 32px; height: 32px; grid-row: 1 / 3; }
+.after details { margin-top: 13px; }
+.after summary { cursor: pointer; width: fit-content; }
+.after details ul, .after details ol { margin-top: 11px; }
+.locked summary { color: #ffb27a; }
+.goals .missing { color: #ffb27a; }
+.locked li { grid-template-columns: 11px minmax(0, 1fr) auto; }
+.locked .soul { margin-top: 6px; }
+
+/* La ceinture : ce qu'on a sur soi, et ce qu'il y a autour */
+.belt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 34px; margin-top: 26px; text-shadow: 0 1px 8px var(--nuit); }
+.belt li { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.12rem; }
+.belt ul { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.belt .ic { width: 28px; height: 28px; }
+.belt .here { margin-left: auto; text-align: right; }
+
+@media (max-width: 1000px) {
+  .goals { grid-template-columns: minmax(0, 1fr); }
+  .belt .here { margin-left: 0; text-align: left; }
+}
+@media (max-width: 640px) {
+  .hero { padding-bottom: 34px; background-position: 30% bottom; }
+  .top { gap: 10px; padding-top: 22px; }
+  .top h1, .live { width: 100%; }
+  .top select { flex: 1; }
+  #slot { flex: 2; }
+  .now-body { grid-template-columns: minmax(0, 1fr); }
+  .lantern { width: 96px; height: 96px; }
+  .lantern .big { width: 84px; height: 84px; }
+  .lantern::before { inset: -40px; }
+}

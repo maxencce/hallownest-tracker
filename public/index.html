@@ -4,82 +4,93 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070c14">
   <title>Hallownest Tracker</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/overview.css">
-  <link rel="stylesheet" href="/css/lists.css">
+  <link rel="stylesheet" href="/css/hero.css">
+  <link rel="stylesheet" href="/css/register.css">
+  <link rel="stylesheet" href="/css/panels.css">
   <link rel="stylesheet" href="/css/overlays.css">
-  <link rel="stylesheet" href="/css/game.css">
   <script type="module" src="/js/main.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <h1><span data-t="app.title">Hallownest Tracker</span><small data-t="app.subtitle"></small></h1>
+<div class="hero">
+  <header class="top wrap">
+    <h1 data-t="app.title">Hallownest Tracker</h1>
+    <p class="live" role="status"><i class="dot" id="dot"></i><span id="liveText"></span></p>
     <select id="slot" data-t-title="app.slotLabel"></select>
     <select id="lang" data-t-title="app.languageLabel"></select>
-    <div class="live" role="status"><i class="dot" id="dot"></i><span id="liveText"></span></div>
   </header>
-
-  <div id="error" role="alert"></div>
-  <div id="gameBanner" role="status" hidden></div>
-
-  <main>
-    <section class="hero">
-      <div class="panel completion" id="completion"></div>
-      <div class="panel"><div class="stats" id="stats"></div></div>
-    </section>
-
-    <section class="goal">
-      <div class="panel next" id="next"></div>
-      <div class="panel then" id="then"></div>
-    </section>
-
-    <section class="panel abil" id="abil"></section>
-    <section class="panel ess" id="ess"></section>
-
-    <nav class="tabs" id="tabs"></nav>
-    <div class="toolbar">
-      <input type="search" id="q" data-t-placeholder="search.placeholder">
-      <label><input type="checkbox" id="showDone"> <span data-t="filter.showDone"></span></label>
-      <label><input type="checkbox" id="showNa"> <span data-t="filter.showNa"></span></label>
+  <div class="wrap">
+    <p id="gameBanner" role="status" hidden></p>
+    <div id="error" role="alert"></div>
+  </div>
+  <div class="wrap" id="overview" hidden>
+    <section class="completion" id="completion"></section>
+    <div class="goals">
+      <section class="now" id="next"></section>
+      <section class="after" id="then"></section>
     </div>
-    <div class="grid" id="grid"></div>
-  </main>
-
-  <footer class="foot">
-    <p id="footReadOnly"></p>
-    <p><span data-t="footer.credits"></span>
-      <a href="https://github.com/ReznoRMichael/hollow-knight-completion-check" target="_blank" rel="noopener noreferrer">Save Analyzer ↗</a>
-      · <button type="button" class="link" id="gameOpen" data-t="game.open"></button>
-      · <a href="https://hollowknight.wiki" target="_blank" rel="noopener noreferrer">Hollow Knight Wiki ↗</a></p>
-  </footer>
+    <div class="belt" id="belt"></div>
+  </div>
 </div>
+
+<main id="main" hidden>
+  <div class="bar" id="bar">
+    <nav class="tabs wrap" id="tabs" data-t-title="tabs.label"></nav>
+  </div>
+  <div class="wrap">
+    <div class="tools">
+      <input type="search" id="q" data-t-placeholder="search.placeholder">
+      <select id="zone" data-t-title="zone.label"></select>
+      <label class="check"><input type="checkbox" id="showDone"> <span data-t="filter.showDone"></span></label>
+      <label class="check"><input type="checkbox" id="showNa"> <span data-t="filter.showNa"></span></label>
+    </div>
+    <div class="register" id="register">
+      <nav class="jumps" id="jumps" data-t-title="index.label"></nav>
+      <div class="sections" id="grid"></div>
+      <aside class="detail" id="detail"></aside>
+    </div>
+    <section class="panel" id="character" hidden></section>
+    <section class="panel" id="essence" hidden></section>
+  </div>
+</main>
+
+<footer class="foot wrap">
+  <p id="footReadOnly"></p>
+  <p data-t="footer.credits"></p>
+  <p class="foot-links">
+    <button type="button" class="link" id="gameOpen" data-t="game.open"></button>
+    <a href="https://github.com/ReznoRMichael/hollow-knight-completion-check" target="_blank" rel="noopener noreferrer">Save Analyzer</a>
+    <a href="https://hollowknight.wiki" target="_blank" rel="noopener noreferrer">Hollow Knight Wiki</a>
+  </p>
+</footer>
 
 <div id="toasts" role="status" aria-live="polite"></div>
 
-<dialog id="map" aria-labelledby="mapTitle">
-  <div class="map-head"><h3 id="mapTitle"></h3><button type="button" id="mapClose" data-t="map.close"></button></div>
-  <p class="map-hint" id="mapHint"></p>
+<dialog id="map" class="sheet" aria-labelledby="mapTitle">
+  <header class="sheet-head"><h2 id="mapTitle"></h2><button type="button" class="quiet" id="mapClose" data-t="map.close"></button></header>
+  <p class="soft" id="mapHint"></p>
   <div id="mapBody"></div>
-  <p class="map-foot"><span data-t="map.credit"></span> <a id="mapLink" target="_blank" rel="noopener noreferrer" data-t="map.wiki"></a></p>
+  <p class="fine"><span data-t="map.credit"></span> <a id="mapLink" target="_blank" rel="noopener noreferrer" data-t="map.wikiTitle"></a></p>
 </dialog>
 
-<dialog id="game" aria-labelledby="gameTitle">
-  <h3 id="gameTitle"></h3>
-  <p data-t="game.explain"></p>
-  <button type="button" class="game-browse" id="gameBrowse" data-t="game.browse"></button>
+<dialog id="game" class="sheet narrow" aria-labelledby="gameTitle">
+  <header class="sheet-head"><h2 id="gameTitle"></h2></header>
+  <p class="soft" data-t="game.explain"></p>
+  <button type="button" class="action wide" id="gameBrowse" data-t="game.browse"></button>
   <form id="gameForm">
-    <label class="sub" for="gamePath" data-t="game.pathLabel"></label>
+    <label class="fine" for="gamePath" data-t="game.pathLabel"></label>
     <div class="game-row">
       <input type="text" id="gamePath" spellcheck="false" autocomplete="off" placeholder="C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight">
-      <button type="submit" data-t="game.use"></button>
+      <button type="submit" class="quiet" data-t="game.use"></button>
     </div>
   </form>
   <p id="gameMessage" role="status"></p>
-  <div class="game-foot"><button type="button" class="game-skip" id="gameSkip"></button></div>
+  <p class="sheet-foot"><button type="button" class="quiet" id="gameSkip"></button></p>
 </dialog>
 </body>
 </html>

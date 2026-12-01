@@ -1,40 +1,84 @@
-import { $, esc, img, percent, setHtml } from '../dom.js';
+import { $, esc, img, ornament, setHtml, soul } from '../dom.js';
+import { completionMarks } from '../marks.js';
+import { zoneOfGame } from '../zones.js';
 
-const TOTAL = 112;
 const ENDINGS = ['hollowKnight', 'voidHeart', 'radiance'];
+let played = false; // l'allumage des âmes ne se joue qu'une fois
 
-function completionHtml({ i18n }, stats) {
-  const pending = stats.gamePct !== Math.floor(stats.pct);
-  const endings = ENDINGS.map(id => `<span class="tag ${stats.endings[id] ? 'ok' : ''}">${stats.endings[id] ? '✓ ' : ''}${esc(i18n.t(`ending.${id}`))}</span>`).join('');
-  return `<div class="kicker">${esc(i18n.t('completion.title'))}</div>
-    <div class="pct">${esc(stats.pct % 1 ? stats.pct.toFixed(1) : stats.pct)}<span> / ${TOTAL} %</span></div>
-    <div class="bar"><i data-w="${percent(stats.pct, TOTAL)}"></i></div>
-    <div class="sub">${esc(i18n.t(pending ? 'completion.pending' : 'completion.game', { pct: stats.gamePct }))}<br>
-      ${esc(i18n.t('completion.zone', { zone: i18n.zone(stats.zone) || '—', version: stats.version }))}${stats.steelSoul ? ` · <b class="steel">${esc(i18n.term('STEEL_SOUL'))}</b>` : ''}</div>
-    <div class="endings">${endings}</div>`;
+function markLabel({ i18n }, mark) {
+  if (mark.size) return i18n.t('mark.pieces', { name: i18n.t(`section.${mark.section}`), n: mark.have, max: mark.size });
+  return i18n.t(`mark.${mark.status}`, { name: i18n.name(mark.section, mark.key) });
 }
 
-function statList(i18n, s) {
-  const geo = [i18n.t('stat.geo'), s.shadeGeo && `(${i18n.t('stat.geoShade', { n: s.shadeGeo })})`, s.bank && `(${i18n.t('stat.geoBank', { n: s.bank })})`].filter(Boolean).join(' ');
+const isNew = (previous, catalog, mark) => {
+  if (!previous || mark.status !== 'done' || !mark.key) return false;
+  const i = catalog.entries(mark.section).findIndex(e => e.k === mark.key);
+  return previous[mark.section]?.[i]?.[0] !== 'done';
+};
+
+function soulsHtml(ctx, groups, previous) {
+  let index = 0;
+  return groups.map(marks => {
+    const { section } = marks[0];
+    const done = marks.filter(m => m.status === 'done').length;
+    const label = ctx.i18n.t('mark.group', { name: ctx.i18n.t(`section.${section}`), n: done, max: marks.length });
+    const souls = marks.map(m => `<i class="soul ${m.status}${isNew(previous, ctx.catalog, m) ? ' fresh' : ''}" data-i="${index++}" data-label="${esc(markLabel(ctx, m))}"></i>`);
+    return `<button type="button" data-jump="${esc(section)}" data-label="${esc(label)}" aria-label="${esc(label)}">${souls.join('')}</button>`;
+  }).join('');
+}
+
+/** Légende affichée quand rien n'est survolé : ce qu'il manque, et si c'est faisable. */
+function legendHtml({ i18n }, groups) {
+  const marks = groups.flat();
+  const count = (...statuses) => marks.filter(m => statuses.includes(m.status)).length;
+  if (marks.every(m => m.status === 'done')) return esc(i18n.t('completion.complete'));
+  return [['available', count('available', 'partial')], ['blocked', count('blocked', 'na')]].filter(([, n]) => n)
+    .map(([status, n]) => `<span class="key">${soul(status)}${esc(i18n.t(`completion.${status}`, { n }))}</span>`).join('');
+}
+
+function notes({ i18n }, stats) {
+  const endings = ENDINGS.filter(id => stats.endings[id]).map(id => i18n.t(`ending.${id}`));
   return [
-    ['', i18n.duration(s.playTime), i18n.t('stat.playTime'), 'pin_bench'],
-    ['geo', i18n.number(s.geo), geo, 'it_geo'],
-    ['ess', i18n.number(s.essence), i18n.t('stat.essence'), 'it_essence'],
-    ['', s.masks, i18n.t('stat.masks'), 'it_mask'],
-    ['', `${s.soulVessels} / 3`, i18n.t('stat.vessels'), 'it_vessel'],
-    ['', `${s.notches} / 11`, i18n.t('stat.notches'), 'it_notch'],
-    ['', `${s.charmsOwned} / 40`, i18n.t('stat.charms'), 'it_charm'],
-    ['', i18n.t('stat.nailValue', { n: s.nail, damage: s.nailDamage }), i18n.t('stat.nail'), `nail${s.nail}`],
-    ['', s.ore, i18n.t('stat.ore'), 'it_ore'],
-    ['life', `${s.grubs} / 46`, i18n.t('stat.grubs'), 'pin_grub'],
-    ['', `${s.journal[0]} / ${s.journal[2]}`, i18n.t('stat.journal'), 'it_journalhunter'],
-    ['geo', i18n.number(s.relics.geo), i18n.t('stat.relics', s.relics), 'npc_lemm'],
-  ];
+    stats.gamePct !== Math.floor(stats.pct) && i18n.t('completion.pending', { pct: stats.gamePct }),
+    stats.steelSoul && `${i18n.term('STEEL_SOUL')}.`,
+    endings.length && i18n.t('completion.endings', { list: endings.join(', ') }),
+  ].filter(Boolean).join(' ');
 }
 
-export function renderCompletion(ctx) {
-  const { stats } = ctx.state;
-  setHtml($('#completion'), completionHtml(ctx, stats));
-  setHtml($('#stats'), statList(ctx.i18n, stats)
-    .map(([cls, value, label, icon]) => `<div class="stat ${cls}">${img(icon)}<div><b>${esc(value)}</b><span>${esc(label)}</span></div></div>`).join(''));
+export function renderCompletion(ctx, previous) {
+  const { i18n, state: { stats } } = ctx;
+  const groups = completionMarks(ctx.catalog, ctx.state);
+  setHtml($('#completion'), `${ornament()}<p class="count" aria-label="${esc(i18n.t('completion.count', { pct: stats.pct }))}">${esc(stats.pct % 1 ? stats.pct.toFixed(1) : stats.pct)}</p>
+    <div class="souls ${played ? '' : 'intro'}">${soulsHtml(ctx, groups, previous)}</div>
+    <p class="readout"><span class="legend">${legendHtml(ctx, groups)}</span><span class="hovered" hidden></span></p>
+    <p class="completion-note">${esc(notes(ctx, stats))}</p>`);
+  played = true;
+}
+
+/** Survol ou focus d'une âme : son nom remplace la légende. */
+export function bindReadout() {
+  const root = $('#completion');
+  const show = label => {
+    const [legend, hovered] = ['.legend', '.hovered'].map(q => root.querySelector(q));
+    if (!legend) return;
+    hovered.textContent = label ?? '';
+    hovered.hidden = !label;
+    legend.hidden = !!label;
+  };
+  const read = e => show(e.target.closest('[data-label]')?.dataset.label);
+  for (const type of ['pointerover', 'focusin']) root.addEventListener(type, read);
+  for (const type of ['pointerleave', 'focusout']) root.addEventListener(type, () => show(null));
+}
+
+/** Ce qu'on a sur soi, et ce qu'il reste autour. */
+export function renderBelt(ctx) {
+  const { i18n, state: { stats: s } } = ctx;
+  const carried = [['it_geo', i18n.number(s.geo), 'stat.geo'], ['it_essence', i18n.number(s.essence), 'stat.essence'], ['it_ore', s.ore, 'stat.ore'],
+    ['it_simplekey', s.simpleKeys, 'stat.simpleKeys'], ['pin_grub', `${s.grubs} / 46`, 'stat.grubs'], ['pin_bench', i18n.duration(s.playTime), 'stat.playTime']];
+  const zone = zoneOfGame(s.zone);
+  const left = zone ? ctx.remainingIn(zone) : 0;
+  const here = !zone ? (s.zone ? esc(i18n.t('zone.last', { zone: i18n.zone(s.zone) })) : '')
+    : left ? `<button type="button" class="action" data-zone="${zone}">${esc(i18n.t('zone.here', { zone: i18n.term(zone), n: left }))}</button>`
+      : esc(i18n.t('zone.hereDone', { zone: i18n.term(zone) }));
+  setHtml($('#belt'), `<ul>${carried.map(([icon, value, label]) => `<li title="${esc(i18n.t(label))}">${img(icon, 'ic', i18n.t(label))}${esc(value)}</li>`).join('')}</ul><p class="here">${here}</p>`);
 }

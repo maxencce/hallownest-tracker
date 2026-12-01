@@ -13,6 +13,9 @@ export class Catalog {
   get languages() { return this.#data.languages; }
 
   entries(section) { return this.#data.sections[section].entries; }
+  /** Pour cent donnés par chaque élément de la section. */
+  pct(section) { return this.#data.sections[section].pct; }
+
   entry(section, key) { return this.#byKey.get(`${section}.${key}`); }
 
   icon(section, key) { return entryIcon(section, this.entry(section, key), this.entries(section).length); }

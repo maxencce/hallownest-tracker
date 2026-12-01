@@ -7,4 +7,5 @@
 - **Maps and screenshots** shown on demand: [Hollow Knight Wiki](https://hollowknight.wiki), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They are not stored in this repository.
 - **BC7 decoder** (`src/game/unity/bc7.mjs`): ported from [bcdec](https://github.com/iOrange/bcdec) by Sergii Kudlai (MIT / Unlicense).
 - **Unity structure layouts** (`src/game/unity/type-trees.json`): generated with [UnityPy](https://github.com/K0lb3/UnityPy) (MIT).
-- **Fonts** (`public/fonts/`): [Cinzel](https://github.com/NDISCOVER/Cinzel) and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans), SIL Open Font License 1.1.
+- **Scenery and ornaments** (`public/*.svg`): drawn for this project.
+- **Fonts** (`public/fonts/`): [Cinzel](https://github.com/NDISCOVER/Cinzel), [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans), SIL Open Font License 1.1.

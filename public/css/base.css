@@ -1,6 +1,8 @@
 /* Polices libres (SIL OFL), servies en local : aucune requête vers un tiers. */
 @font-face { font-family: Cinzel; src: url(/fonts/cinzel-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
 @font-face { font-family: Cinzel; src: url(/fonts/cinzel-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA; }
+@font-face { font-family: Cormorant; src: url(/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: Cormorant; src: url(/fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
 @font-face { font-family: "Alegreya Sans"; src: url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
 @font-face { font-family: "Alegreya Sans"; src: url(/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
 @font-face { font-family: "Alegreya Sans"; src: url(/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
@@ -8,61 +10,81 @@
 @font-face { font-family: "Alegreya Sans"; src: url(/fonts/alegreya-sans-latin-ext-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA; }
 @font-face { font-family: "Alegreya Sans"; src: url(/fonts/alegreya-sans-latin-ext-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA; }
 
+/*
+  Direction : les cavernes et l'inventaire.
+  En haut, une caverne embrumée : le compte, l'objectif éclairé. En dessous, le noir calme d'un inventaire : on y travaille.
+  Une âme allumée est un pour cent acquis. Les couleurs gardent le sens qu'elles ont dans le jeu :
+  os = acquis, sang-de-vie = faisable, infection = bloqué, rêve = Essence.
+*/
 :root {
-  --bg: #080a10; --bg2: #0f121a; --card: #131722e6; --card2: #1a2030; --line: #283044; --line-strong: #3d4867;
-  --text: #ebe7dc; --muted: #9aa1b2; --dim: #6b7285;
-  --soul: #f6f2e6; --void: #8fb4d6; --life: #67cdea; --geo: #dfbb63; --dream: #cdbcf3; --ok: #a5d8a0; --warn: #e5b065; --bad: #df7b7b;
-  --radius: 12px;
-  --serif: Cinzel, Georgia, serif;
-  --sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --nuit: #070c14;
+  --eau: #0e1928;
+  --voile: #1d2f44;
+  --trait: #4f6a84;
+  --os: #eef4f7;
+  --cendre: #adbfcd;
+  --vie: #7fcff2;
+  --infection: #f59a52;
+  --reve: #eabfd8;
+  --lueur: 0 0 18px #cfe9ff99;
+
+  --titre: Cinzel, Georgia, serif;
+  --voix: Cormorant, Georgia, serif;
+  --texte: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --t-fin: .875rem;
+  --t-doux: .9375rem;
 }
-* { box-sizing: border-box; }
-html { scrollbar-color: var(--line-strong) var(--bg); }
-body {
-  margin: 0; min-height: 100vh; color: var(--text); font: 16px/1.45 var(--sans); font-variant-numeric: lining-nums;
-  background:
-    radial-gradient(900px 420px at 50% -140px, #2b3757a6 0%, transparent 70%),
-    radial-gradient(700px 500px at 100% 100%, #23304a59 0%, transparent 70%),
-    radial-gradient(600px 460px at -5% 70%, #2a21454d 0%, transparent 70%), var(--bg);
-  background-attachment: fixed;
-}
-a { color: var(--void); text-decoration: none; }
-a:hover { text-decoration: underline; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: .03em; color: var(--soul); }
-button { font: inherit; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--geo); outline-offset: 2px; border-radius: 4px; }
-code { font-size: .9em; overflow-wrap: anywhere; }
 
-.wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px 60px; }
-.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: inset 0 1px 0 #ffffff08, 0 12px 32px #00000047; }
-.sub { color: var(--muted); font-size: 14px; }
-.spaced { margin: 8px 0 0; }
-.kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .15em; color: var(--void); font-weight: 700; }
-.tag { font-size: 13px; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
-.tag.ok { color: var(--ok); border-color: #a5d8a059; }
-.steel { color: var(--bad); }
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 106.25%; scrollbar-color: var(--trait) var(--nuit); scroll-padding-top: 74px; }
+body { margin: 0; min-height: 100vh; color: var(--os); background: linear-gradient(var(--nuit), #0a111b 60%, #020306) var(--nuit); font: 400 1rem/1.45 var(--texte); font-variant-numeric: lining-nums; }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 500; line-height: 1.15; text-wrap: balance; }
+img { display: block; }
 
-select, input[type=search] { background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; }
-select:hover, input[type=search]:hover { border-color: var(--line-strong); }
-input[type=checkbox] { accent-color: var(--geo); }
+a, .link { color: var(--vie); text-decoration: underline; text-decoration-color: #7fcff266; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover, .link:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.link { background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--vie); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--vie); color: var(--nuit); }
 
-.top { display: flex; align-items: center; gap: 12px; padding: 22px 0 18px; flex-wrap: wrap; position: relative; }
-.top::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong) 20%, var(--geo) 50%, var(--line-strong) 80%, transparent); }
-.top h1 { margin: 0; font-size: 25px; flex: 1; min-width: 240px; text-shadow: 0 0 26px #f6f2e640; }
-.top h1 small { display: block; font: 400 14.5px var(--sans); letter-spacing: 0; color: var(--muted); text-shadow: none; }
-.live { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14.5px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dim); }
-.dot.on { background: var(--ok); animation: pulse 2s infinite; }
-.dot.off { background: var(--bad); }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 #a5d8a08c; } 70%, 100% { box-shadow: 0 0 0 9px #a5d8a000; } }
+.action { display: inline-block; background: none; border: 0; border-bottom: 1px solid var(--os); color: var(--os); padding: .2em .1em; font: 500 1.06rem var(--titre); text-decoration: none; transition: text-shadow .15s, border-color .15s; }
+.action:hover:not(:disabled) { text-shadow: var(--lueur); border-color: var(--vie); }
+.action.wide { display: block; width: 100%; text-align: center; border: 1px solid var(--trait); padding: .7em; }
+.quiet { background: none; border: 1px solid var(--trait); border-radius: 4px; padding: .34em .95em; white-space: nowrap; }
+.quiet:hover:not(:disabled) { border-color: var(--os); }
+:disabled { opacity: .5; cursor: default; }
 
-.ic { width: 28px; height: 28px; object-fit: contain; flex: none; filter: drop-shadow(0 0 6px #f6f2e61a); }
-.npc { width: 17px; height: 17px; object-fit: contain; vertical-align: -3px; margin-right: 5px; }
-.tag-ic { width: 17px; height: 17px; object-fit: contain; margin-right: 5px; }
+select, input[type=search], input[type=text] { background: #070c14cc; color: var(--os); border: 1px solid var(--trait); border-radius: 4px; padding: .42em .7em; font: inherit; min-width: 0; }
+select:hover, input:hover { border-color: var(--cendre); }
+option { background: var(--eau); }
+::placeholder { color: var(--cendre); opacity: 1; }
+input[type=checkbox] { accent-color: var(--vie); width: 1.05em; height: 1.05em; margin: 0; }
+.check { display: flex; align-items: center; gap: .55em; color: var(--cendre); font-size: var(--t-doux); cursor: pointer; }
 
-.foot { color: var(--dim); font-size: 13.5px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 14px; }
-.foot p { margin: 4px 0; overflow-wrap: anywhere; }
-.error { background: #2a1717; border: 1px solid #5a2a2a; color: #f0c9c9; padding: 14px; border-radius: 8px; margin: 20px 0; }
+.soft { color: var(--cendre); font-size: var(--t-doux); }
+.fine { color: var(--cendre); font-size: var(--t-fin); }
+.missing { color: var(--infection); }
+.ic { width: 30px; height: 30px; object-fit: contain; flex: none; }
+.ornament { display: block; width: min(330px, 80%); height: auto; margin: 0 auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-@media (max-width: 600px) { .wrap { padding: 0 16px 40px; } }
+/* L'âme : allumée, c'est acquis. */
+.soul { display: block; flex: none; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--cendre); }
+.soul.done { background: #f4fbff; border-color: #f4fbff; box-shadow: 0 0 9px 1px #bfe2ffb3; }
+.soul.partial { border-color: var(--vie); background: linear-gradient(0deg, var(--vie) 50%, transparent 50%); }
+.soul.available { border-color: var(--vie); }
+.soul.blocked { border-color: var(--infection); }
+.soul.na { border-color: var(--trait); border-style: dashed; }
+
+.wrap { width: 100%; max-width: 1336px; margin: 0 auto; padding-inline: 28px; }
+.foot { margin-top: 90px; padding-bottom: 50px; color: var(--cendre); font-size: var(--t-fin); }
+.foot p { margin-top: 6px; max-width: 92ch; overflow-wrap: anywhere; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.error { color: var(--infection); padding: 10px 0 18px; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) { .wrap { padding-inline: 18px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

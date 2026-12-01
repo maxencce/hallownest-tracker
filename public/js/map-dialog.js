@@ -34,7 +34,7 @@ export class MapDialog {
     }
   }
 
-  #message(text, cls = 'sub') { setHtml(this.#body, `<p class="${cls}">${esc(text)}</p>`); }
+  #message(text, cls = 'soft') { setHtml(this.#body, `<p class="${cls}">${esc(text)}</p>`); }
 
   #render() {
     if (!this.#images.length) return this.#message(this.#ctx.i18n.t('map.none'));

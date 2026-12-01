@@ -18,14 +18,15 @@ Le navigateur s'ouvre sur http://localhost:4112. Laisse la fenêtre ouverte pend
 - Le **prochain objectif conseillé** : le plus facile parmi ce qui est faisable tout de suite. Les achats chez un même PNJ sont regroupés.
 - Ce qui est bloqué et pourquoi, des conseils de ressources, le plan Essence, les capacités manquantes.
 - 1035 éléments en 6 onglets : 112 %, collection, secrets, boss, journal du chasseur, Maison des Dieux.
-- Un bouton **carte** sur chaque élément : cartes et captures du [Hollow Knight Wiki](https://hollowknight.wiki), la plus pertinente en premier (Internet requis).
+- Clique un élément pour ouvrir sa fiche : où il est, ce qui le bloque, et la carte du [Hollow Knight Wiki](https://hollowknight.wiki) (Internet requis).
+- **Autour de toi** : ce qu'il reste dans ta zone actuelle, en un clic. `/` pour chercher, flèches pour parcourir.
 - Français et anglais, avec les noms officiels du jeu.
 - Les icônes du jeu, lues dans ta propre copie au premier lancement (quelques secondes). Si le jeu n'est pas trouvé, la page demande son dossier ou son `.exe`. Elles ne sont pas distribuées ici.
 
 ## Vie privée et sécurité
 
 - Lecture seule : le tracker n'écrit jamais dans le dossier de sauvegarde.
-- Il n'écoute que sur ton ordinateur (`127.0.0.1`) et n'envoie rien. Les seules requêtes sortantes cherchent les pages et images du wiki, quand tu cliques sur *carte*.
+- Il n'écoute que sur ton ordinateur (`127.0.0.1`) et n'envoie rien. Les seules requêtes sortantes cherchent les pages et images du wiki, quand tu ouvres un élément ou une carte.
 - Le dossier du jeu est seulement lu. Les icônes et les résultats du wiki sont gardés dans le dossier de cache de ton utilisateur.
 
 Le jeu enregistre au banc, en quittant et après certains événements : le tracker suit ce rythme.

@@ -65,7 +65,7 @@ export class GameDialog {
     $('#gameBanner').textContent = extracting ? i18n.t('game.extracting', { dir }) : '';
     $('#gameBrowse').hidden = !canBrowse;
     $('#gameTitle').textContent = i18n.t(this.#needsHelp ? `game.title.${state}` : 'game.title.found');
-    this.#message(error ? i18n.t(error) : locked ? i18n.t('game.error.locked') : dir ? i18n.t(extracting ? 'game.extracting' : 'game.current', { dir }) : '', error ? 'error' : 'sub');
+    this.#message(error ? i18n.t(error) : locked ? i18n.t('game.error.locked') : dir ? i18n.t(extracting ? 'game.extracting' : 'game.current', { dir }) : '', error ? 'error' : 'soft');
     $('#gameSkip').textContent = i18n.t(this.#needsHelp ? 'game.skip' : 'game.close');
     this.#busy(false);
   }
