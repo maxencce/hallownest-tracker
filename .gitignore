@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# Images du jeu : lues sur l'ordinateur de chacun, jamais publiées
+public/img/
+*.log
+wiki-cache.json
+*.dat
+.DS_Store
+Thumbs.db
