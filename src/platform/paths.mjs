@@ -16,7 +16,14 @@ const CACHE_DIRS = {
   linux: () => process.env.XDG_CACHE_HOME || path.join(home(), '.cache'),
 };
 
+const CONFIG_DIRS = {
+  win32: CACHE_DIRS.win32,
+  darwin: () => path.join(home(), 'Library', 'Application Support'),
+  linux: () => process.env.XDG_CONFIG_HOME || path.join(home(), '.config'),
+};
+
 const pick = table => (table[process.platform] ?? table.linux)();
 
 export const defaultSaveDir = () => pick(SAVE_DIRS);
+export const defaultConfigDir = () => path.join(pick(CONFIG_DIRS), 'hallownest-tracker');
 export const defaultCacheDir = () => path.join(pick(CACHE_DIRS), 'hallownest-tracker');

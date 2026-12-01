@@ -5,7 +5,8 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { IconStore } from '../src/game/icon-store.mjs';
 import { createImage, flipX, flipY, maskTriangles, rotate90, shrink, trim } from '../src/game/image.mjs';
-import { findGameData, parseInstallDir, parseLibraries } from '../src/game/locate.mjs';
+import { GameService } from '../src/game/game-service.mjs';
+import { parseInstallDir, parseLibraries, resolveGameData } from '../src/game/locate.mjs';
 import { encodePng } from '../src/game/png.mjs';
 import { decodeBc3 } from '../src/game/unity/bc3.mjs';
 import { PARTITIONS } from '../src/game/unity/bc7-partitions.mjs';
@@ -58,14 +59,60 @@ test('lit les bibliothèques Steam', () => {
   assert.equal(parseInstallDir('"installdir"\t\t"Hollow Knight"'), 'Hollow Knight');
 });
 
-test('sans jeu, ou avec un fichier illisible, rien n’est écrit', async () => {
+async function withFolder(run) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hallownest-game-'));
-  try {
-    assert.equal(findGameData(dir), null);
-    assert.equal(await new IconStore({ root: path.join(dir, 'icons') }).prepare(), null);
-    fs.writeFileSync(path.join(dir, 'resources.assets'), Buffer.alloc(64));
-    assert.equal(findGameData(dir), dir);
-    await assert.rejects(new IconStore({ root: path.join(dir, 'icons'), dataDir: dir }).prepare());
-    assert.deepEqual(fs.readdirSync(path.join(dir, 'icons')), []);
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
-});
+  try { await run(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
+const fakeGame = dir => {
+  const data = path.join(dir, 'hollow_knight_Data');
+  fs.mkdirSync(data);
+  fs.writeFileSync(path.join(data, 'resources.assets'), Buffer.alloc(64));
+  fs.writeFileSync(path.join(dir, 'hollow_knight.exe'), '');
+  return data;
+};
+
+const service = (icons, options = {}) => {
+  const saved = {};
+  const settings = { get: key => saved[key] ?? null, set: (key, value) => { saved[key] = value; } };
+  return { saved, game: new GameService({ settings, icons, ...options }) };
+};
+const settled = () => new Promise(resolve => setImmediate(resolve));
+
+test('reconnaît le jeu par son dossier, son .exe ou ses données', () => withFolder(dir => {
+  assert.equal(resolveGameData(dir), null);
+  const data = fakeGame(dir);
+  for (const target of [dir, path.join(dir, 'hollow_knight.exe'), data]) assert.equal(resolveGameData(target), data);
+  assert.equal(resolveGameData('relatif'), null);
+}));
+
+test('un fichier du jeu illisible n’écrit aucune icône', () => withFolder(async dir => {
+  const data = fakeGame(dir), root = path.join(dir, 'icons');
+  await assert.rejects(new IconStore(root).extract(data));
+  assert.deepEqual(fs.readdirSync(root), []);
+}));
+
+test('choix du dossier : enregistré s’il est bon, refusé sinon', () => withFolder(async dir => {
+  const data = fakeGame(dir);
+  const { game, saved } = service({ isReady: () => false, extract: async () => ({ count: 3, failed: [] }) });
+  for (const [input, error] of [['', 'empty'], [null, 'empty'], ['\\\\serveur\\partage', 'network'], ['//serveur/partage', 'network'], [os.tmpdir(), 'notFound']]) {
+    assert.equal(game.choose(input).m, `game.error.${error}`, String(input));
+  }
+  assert.deepEqual(saved, {});
+  assert.equal(game.choose(` "${path.join(dir, 'hollow_knight.exe')}" `), null);
+  assert.equal(game.status().state, 'extracting');
+  await settled();
+  assert.deepEqual([game.status().state, saved.gameDir], ['ready', data]);
+}));
+
+test('jeu illisible ou dossier imposé absent : l’état le dit', () => withFolder(async dir => {
+  fakeGame(dir);
+  const broken = service({ isReady: () => false, extract: async () => { throw new Error('format'); } }).game;
+  broken.choose(dir);
+  await settled();
+  assert.deepEqual([broken.status().state, broken.status().error.m], ['failed', 'game.error.unreadable']);
+  const locked = service({ isReady: () => true }, { override: path.join(dir, 'absent') }).game;
+  await locked.start();
+  assert.equal(locked.status().state, 'missing');
+  assert.equal(locked.choose(dir).m, 'game.error.locked');
+}));

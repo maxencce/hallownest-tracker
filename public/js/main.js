@@ -2,6 +2,7 @@
 import { api } from './api.js';
 import { Catalog } from './catalog.js';
 import { $, esc, installImageFallback, setHtml } from './dom.js';
+import { GameDialog } from './game-dialog.js';
 import { I18n, chooseLanguage, translatePage } from './i18n.js';
 import { connectLive } from './live.js';
 import { MapDialog } from './map-dialog.js';
@@ -60,7 +61,7 @@ async function setupLanguages() {
   await setLanguage(chooseLanguage(languages, store.get('lang', null)));
 }
 
-function bindEvents(live) {
+function bindEvents(live, game) {
   const map = new MapDialog(ctx);
   document.addEventListener('click', e => {
     const button = e.target.closest('.li-map');
@@ -92,6 +93,7 @@ function bindEvents(live) {
     await setLanguage(e.target.value);
     if (ctx.state) render();
     live.showText();
+    game.refresh();
   });
 }
 
@@ -101,7 +103,9 @@ async function start() {
   ctx.catalog = new Catalog(await api.catalog());
   await setupLanguages();
   await loadState();
-  bindEvents(connectLive(ctx, { onUpdate: loadState }));
+  const game = new GameDialog(ctx);
+  bindEvents(connectLive(ctx, { onUpdate: loadState, onGame: () => game.refresh() }), game);
+  await game.refresh();
 }
 
 start().catch(error => showError(ctx.i18n ? ctx.i18n.t('error.offline', { reason: error.message }) : error.message));

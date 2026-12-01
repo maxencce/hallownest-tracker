@@ -1,4 +1,4 @@
-// Trouve le dossier de données du jeu : réglage, puis Steam, GOG et Xbox.
+// Trouve le dossier de données du jeu : Steam, GOG, Xbox, ou un chemin donné.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const STEAM_APP = '367520', GOG_GAME = '1308320804';
 const DATA_FOLDERS = ['hollow_knight_Data', 'Hollow Knight_Data', path.join('hollow_knight.app', 'Contents', 'Resources', 'Data'),
-  path.join('Hollow Knight.app', 'Contents', 'Resources', 'Data'), ''];
+  path.join('Hollow Knight.app', 'Contents', 'Resources', 'Data'), path.join('Contents', 'Resources', 'Data'), ''];
 
 const readText = file => { try { return fs.readFileSync(file, 'utf8'); } catch { return ''; } };
 
@@ -41,21 +41,28 @@ function* steamGames() {
   }
 }
 
-function* candidates(override) {
-  if (override) { yield override; return; } // un réglage explicite n'est pas contourné
+function* candidates() {
   yield* steamGames();
   yield registryValue(`HKLM\\SOFTWARE\\WOW6432Node\\GOG.com\\Games\\${GOG_GAME}`, 'path');
   if (process.platform === 'win32') yield* ['C:\\GOG Games\\Hollow Knight', 'C:\\XboxGames\\Hollow Knight\\Content'];
   if (process.platform === 'linux') yield path.join(os.homedir(), 'GOG Games', 'Hollow Knight', 'game');
 }
 
-export function findGameData(override) {
-  for (const game of candidates(override)) {
-    if (!game) continue;
-    for (const folder of DATA_FOLDERS) {
-      const dir = path.join(game, folder);
-      if (fs.existsSync(path.join(dir, 'resources.assets'))) return dir;
-    }
+const isDirectory = target => { try { return fs.statSync(target).isDirectory(); } catch { return false; } };
+const isFile = target => { try { return fs.statSync(target).isFile(); } catch { return false; } };
+
+/** Dossier de données à partir du dossier du jeu, de son .exe ou de ses données. null si ce n'est pas le jeu. */
+export function resolveGameData(target) {
+  if (!path.isAbsolute(target)) return null;
+  const game = isFile(target) ? path.dirname(target) : target;
+  if (!isDirectory(game)) return null;
+  return DATA_FOLDERS.map(folder => path.join(game, folder)).find(dir => isFile(path.join(dir, 'resources.assets'))) ?? null;
+}
+
+export function findGameData() {
+  for (const game of candidates()) {
+    const dir = game && resolveGameData(path.resolve(game));
+    if (dir) return dir;
   }
   return null;
 }

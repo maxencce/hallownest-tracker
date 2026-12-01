@@ -11,16 +11,16 @@ const PORT = 41_987;
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hallownest-test-'));
 let app;
 
-const get = (pathname, { headers = {}, method = 'GET' } = {}) => new Promise((resolve, reject) => {
+const get = (pathname, { headers = {}, method = 'GET', body } = {}) => new Promise((resolve, reject) => {
   http.request({ host: '127.0.0.1', port: PORT, path: pathname, method, headers: { host: `localhost:${PORT}`, ...headers } }, res => {
-    let body = '';
-    res.on('data', chunk => { body += chunk; }).on('end', () => resolve({ status: res.statusCode, headers: res.headers, body }));
-  }).on('error', reject).end();
+    let text = '';
+    res.on('data', chunk => { text += chunk; }).on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: text }));
+  }).on('error', reject).end(body);
 });
 
 before(async () => {
   fs.writeFileSync(path.join(dir, 'user1.dat'), encodeSave(emptySave({ geo: 77 })));
-  app = createApp({ port: PORT, saveDir: dir, dataDir, publicDir: path.join(ROOT, 'public'), cacheFile: path.join(dir, 'cache.json'), iconDir: path.join(dir, 'icons'), gameDir: dir });
+  app = createApp({ port: PORT, saveDir: dir, dataDir, publicDir: path.join(ROOT, 'public'), cacheFile: path.join(dir, 'cache.json'), iconDir: path.join(dir, 'icons'), settingsFile: path.join(dir, 'settings.json'), gameDir: path.join(dir, 'absent') });
   await new Promise(resolve => app.server.listen(PORT, '127.0.0.1', resolve));
 });
 after(() => { app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
@@ -33,7 +33,7 @@ test('sert la page et l’état de la sauvegarde', async () => {
 test('refuse les autres sites, les noms piégés et l’écriture', async () => {
   assert.equal((await get('/api/state', { headers: { host: 'evil.example' } })).status, 403);
   assert.equal((await get('/api/state', { headers: { 'sec-fetch-site': 'cross-site', 'sec-fetch-mode': 'cors' } })).status, 403);
-  assert.equal((await get('/api/state', { method: 'POST' })).status, 405);
+  assert.equal((await get('/api/state', { method: 'DELETE' })).status, 405);
 });
 
 test('ne sort jamais du dossier public', async () => {
@@ -48,4 +48,15 @@ test('envoie une politique de sécurité stricte', async () => {
   const csp = (await get('/')).headers['content-security-policy'];
   assert.match(csp, /default-src 'none'/);
   assert.doesNotMatch(csp, /unsafe/);
+});
+
+test('une action n’est acceptée que de notre propre page', async () => {
+  const own = { origin: `http://localhost:${PORT}`, 'content-type': 'application/json' };
+  const post = (headers, pathname = '/api/game') => get(pathname, { method: 'POST', headers, body: '{"path":"x"}' });
+  for (const headers of [{}, { ...own, origin: 'http://evil.example' }, { ...own, origin: 'http://localhost:1' }, { ...own, origin: 'null' },
+    { ...own, 'content-type': 'text/plain' }, { ...own, 'sec-fetch-site': 'cross-site' }]) assert.equal((await post(headers)).status, 403);
+  assert.equal((await post(own)).status, 422); // acceptée, mais le dossier est imposé
+  assert.equal((await post(own, '/api/state')).status, 405);
+  assert.equal((await get('/api/game', { method: 'POST', headers: own, body: 'x'.repeat(5000) })).status, 400);
+  assert.equal(JSON.parse((await get('/api/game')).body).state, 'missing');
 });

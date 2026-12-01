@@ -20,7 +20,7 @@ Le navigateur s'ouvre sur http://localhost:4112. Laisse la fenêtre ouverte pend
 - 1035 éléments en 6 onglets : 112 %, collection, secrets, boss, journal du chasseur, Maison des Dieux.
 - Un bouton **carte** sur chaque élément : cartes et captures du [Hollow Knight Wiki](https://hollowknight.wiki), la plus pertinente en premier (Internet requis).
 - Français et anglais, avec les noms officiels du jeu.
-- Les icônes du jeu, lues dans ta propre copie au premier lancement (quelques secondes). Elles ne sont pas distribuées ici.
+- Les icônes du jeu, lues dans ta propre copie au premier lancement (quelques secondes). Si le jeu n'est pas trouvé, la page demande son dossier ou son `.exe`. Elles ne sont pas distribuées ici.
 
 ## Vie privée et sécurité
 
@@ -37,6 +37,7 @@ Le jeu enregistre au banc, en quittant et après certains événements : le trac
 | `PORT` | Port | `4112` |
 | `HK_SAVE_DIR` | Dossier de sauvegarde | celui du jeu |
 | `HK_GAME_DIR` | Dossier du jeu, pour les icônes | Steam, GOG ou Xbox, trouvé tout seul |
+| `HK_CONFIG_DIR` | Dossier des réglages | celui du système |
 | `HK_CACHE_DIR` | Dossier de cache | celui du système |
 | `HK_NO_OPEN` | `1` pour ne pas ouvrir le navigateur | |
 

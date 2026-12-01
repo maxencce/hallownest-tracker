@@ -20,7 +20,7 @@ Your browser opens on http://localhost:4112. Keep the window open while you play
 - 1035 items in 6 tabs: 112 %, collection, secrets, bosses, Hunter's Journal, Godhome.
 - A **map** button on every item: maps and screenshots from the [Hollow Knight Wiki](https://hollowknight.wiki), most relevant first (needs Internet).
 - English and French, using the game's official names.
-- Game icons, read from your own copy of the game at first launch (a few seconds). They are not distributed here.
+- Game icons, read from your own copy of the game at first launch (a few seconds). If the game is not found, the page asks for its folder or `.exe`. They are not distributed here.
 
 ## Privacy and safety
 
@@ -37,6 +37,7 @@ The game saves at benches, on quit, and after some events: the tracker follows t
 | `PORT` | Port | `4112` |
 | `HK_SAVE_DIR` | Save folder | the game's folder |
 | `HK_GAME_DIR` | Game folder, for the icons | Steam, GOG or Xbox, found automatically |
+| `HK_CONFIG_DIR` | Settings folder | the system's settings folder |
 | `HK_CACHE_DIR` | Cache folder | the system's cache folder |
 | `HK_NO_OPEN` | Set to `1` to not open the browser | |
 

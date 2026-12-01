@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/css/overview.css">
   <link rel="stylesheet" href="/css/lists.css">
   <link rel="stylesheet" href="/css/overlays.css">
+  <link rel="stylesheet" href="/css/game.css">
   <script type="module" src="/js/main.js"></script>
 </head>
 <body>
@@ -23,6 +24,7 @@
   </header>
 
   <div id="error" role="alert"></div>
+  <div id="gameBanner" role="status" hidden></div>
 
   <main>
     <section class="hero">
@@ -51,6 +53,7 @@
     <p id="footReadOnly"></p>
     <p><span data-t="footer.credits"></span>
       <a href="https://github.com/ReznoRMichael/hollow-knight-completion-check" target="_blank" rel="noopener noreferrer">Save Analyzer ↗</a>
+      · <button type="button" class="link" id="gameOpen" data-t="game.open"></button>
       · <a href="https://hollowknight.wiki" target="_blank" rel="noopener noreferrer">Hollow Knight Wiki ↗</a></p>
   </footer>
 </div>
@@ -62,6 +65,21 @@
   <p class="map-hint" id="mapHint"></p>
   <div id="mapBody"></div>
   <p class="map-foot"><span data-t="map.credit"></span> <a id="mapLink" target="_blank" rel="noopener noreferrer" data-t="map.wiki"></a></p>
+</dialog>
+
+<dialog id="game" aria-labelledby="gameTitle">
+  <h3 id="gameTitle"></h3>
+  <p data-t="game.explain"></p>
+  <button type="button" class="game-browse" id="gameBrowse" data-t="game.browse"></button>
+  <form id="gameForm">
+    <label class="sub" for="gamePath" data-t="game.pathLabel"></label>
+    <div class="game-row">
+      <input type="text" id="gamePath" spellcheck="false" autocomplete="off" placeholder="C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight">
+      <button type="submit" data-t="game.use"></button>
+    </div>
+  </form>
+  <p id="gameMessage" role="status"></p>
+  <div class="game-foot"><button type="button" class="game-skip" id="gameSkip"></button></div>
 </dialog>
 </body>
 </html>

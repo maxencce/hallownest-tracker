@@ -3,7 +3,7 @@ import { $ } from './dom.js';
 
 const REFRESH_TEXT_MS = 15_000;
 
-export function connectLive(ctx, { onUpdate }) {
+export function connectLive(ctx, { onUpdate, onGame }) {
   let online = false, bootId = null;
 
   const showText = () => {
@@ -25,6 +25,7 @@ export function connectLive(ctx, { onUpdate }) {
     bootId = e.data;
   });
   events.addEventListener('update', async () => { await onUpdate(); showText(); });
+  events.addEventListener('game', onGame);
   events.addEventListener('reload', () => location.reload());
   setInterval(showText, REFRESH_TEXT_MS);
   return { showText };
