@@ -287,5 +287,6 @@
   "sheet.empty": "Choisis un élément pour voir où il se trouve.",
   "sheet.allMaps": "Toutes les cartes",
   "status.blocked": "bloqué pour l’instant",
-  "next.tips": {"one": "Voir {n} autre conseil", "other": "Voir {n} autres conseils"}
+  "next.tips": {"one": "Voir {n} autre conseil", "other": "Voir {n} autres conseils"},
+  "game.browsing": "Choisis hollow_knight.exe dans la fenêtre qui s’ouvre."
 }

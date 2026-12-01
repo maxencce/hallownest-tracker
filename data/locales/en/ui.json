@@ -287,5 +287,6 @@
   "sheet.empty": "Choose an item to see where it is.",
   "sheet.allMaps": "All maps",
   "status.blocked": "blocked for now",
-  "next.tips": {"one": "Show {n} more tip", "other": "Show {n} more tips"}
+  "next.tips": {"one": "Show {n} more tip", "other": "Show {n} more tips"},
+  "game.browsing": "Choose hollow_knight.exe in the window that opens."
 }

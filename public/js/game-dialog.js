@@ -11,7 +11,7 @@ export class GameDialog {
   constructor(ctx) {
     this.#ctx = ctx;
     $('#gameForm').addEventListener('submit', e => { e.preventDefault(); this.#send(() => api.setGame($('#gamePath').value)); });
-    $('#gameBrowse').addEventListener('click', () => this.#send(() => api.browseGame()));
+    $('#gameBrowse').addEventListener('click', () => this.#send(() => api.browseGame(), 'game.browsing'));
     $('#gameSkip').addEventListener('click', () => this.#dialog.close());
     $('#gameOpen').addEventListener('click', () => this.#open());
     // Fermé d'une façon ou d'une autre : on ne redemande pas à chaque lancement.
@@ -34,8 +34,9 @@ export class GameDialog {
     ($('#gameBrowse').hidden ? $('#gamePath') : $('#gameBrowse')).focus();
   }
 
-  async #send(request) {
+  async #send(request, waiting) {
     this.#busy(true);
+    if (waiting) this.#message(this.#ctx.i18n.t(waiting), 'soft');
     try {
       const answer = await request();
       const { error, cancelled } = answer;

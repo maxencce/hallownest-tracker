@@ -92,6 +92,13 @@ test('un fichier du jeu illisible n’écrit aucune icône', () => withFolder(as
   assert.deepEqual(fs.readdirSync(root), []);
 }));
 
+test('deux extractions demandées ensemble ne se gênent pas', () => withFolder(async dir => {
+  const data = fakeGame(dir), root = path.join(dir, 'icons'), icons = new IconStore(root);
+  const results = await Promise.allSettled([icons.extract(data), icons.extract(data)]);
+  for (const { reason } of results) assert.match(reason.message, /format de fichier Unity/); // la vraie erreur, pas une collision de dossiers
+  assert.deepEqual(fs.readdirSync(root), []);
+}));
+
 test('choix du dossier : enregistré s’il est bon, refusé sinon', () => withFolder(async dir => {
   const data = fakeGame(dir);
   const { game, saved } = service({ isReady: () => false, extract: async () => ({ count: 3, failed: [] }) });

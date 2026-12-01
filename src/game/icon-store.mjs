@@ -21,22 +21,31 @@ function extractInWorker(dataDir, outDir) {
 }
 
 export class IconStore {
-  #root;
+  #root; #last = Promise.resolve();
 
   constructor(root) { this.#root = root; }
 
   get dir() { return path.join(this.#root, 'current'); }
 
   isReady(dataDir) {
-    try { return JSON.parse(fs.readFileSync(path.join(this.dir, MANIFEST), 'utf8')).signature === signatureOf(dataDir); } catch { return false; }
+    try { return this.#manifest().signature === signatureOf(dataDir); } catch { return false; }
   }
 
-  /** Remplace les icônes d'un coup, une fois toutes prêtes. Renvoie { count, failed }. */
-  async extract(dataDir) {
-    const work = path.join(this.#root, `work-${process.pid}`);
-    fs.rmSync(work, { recursive: true, force: true });
+  #manifest() { return JSON.parse(fs.readFileSync(path.join(this.dir, MANIFEST), 'utf8')); }
+
+  /** Une extraction à la fois : une seconde demande attend la première. Renvoie { count, failed }. */
+  extract(dataDir) {
+    const run = this.#last.then(() => this.#extract(dataDir));
+    this.#last = run.catch(() => {}); // un échec ne bloque pas les demandes suivantes
+    return run;
+  }
+
+  /** Remplace les icônes d'un coup, une fois toutes prêtes. */
+  async #extract(dataDir) {
+    if (this.isReady(dataDir)) return { count: this.#manifest().count, failed: [] }; // faite entre-temps
+    fs.mkdirSync(this.#root, { recursive: true });
+    const work = fs.mkdtempSync(path.join(this.#root, 'work-'));
     try {
-      fs.mkdirSync(work, { recursive: true });
       const signature = signatureOf(dataDir);
       const result = await extractInWorker(dataDir, work);
       if (!result.count) throw new Error(result.failed[0] ?? 'aucune icône trouvée');
