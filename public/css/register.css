@@ -1,7 +1,8 @@
 /* Onglets de l'inventaire */
 .bar { position: sticky; top: 0; z-index: 5; background: linear-gradient(var(--nuit) 82%, transparent); padding: 10px 0 16px; }
-.tabs { display: flex; gap: 4px 22px; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
-.tab { background: none; border: 0; padding: .55em 2px; color: var(--cendre); font: 500 .95rem var(--titre); white-space: nowrap; border-bottom: 1px solid transparent; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; } /* à la ligne plutôt que masqués : chaque onglet reste visible */
+.bar .tabs { max-width: 1520px; } /* la barre profite des grands écrans pour rester sur une ligne */
+.tab { background: none; border: 0; padding: .55em 2px; color: var(--cendre); font: 500 .9rem var(--titre); white-space: nowrap; border-bottom: 1px solid transparent; }
 .tab:hover { color: var(--os); }
 .tab[aria-current] { color: var(--os); text-shadow: var(--lueur); border-bottom-color: var(--os); }
 .tab small { font: 400 var(--t-fin) var(--texte); color: var(--cendre); margin-left: 5px; text-shadow: none; font-variant-numeric: lining-nums tabular-nums; }
@@ -78,7 +79,7 @@
   .register { grid-template-columns: minmax(0, 1fr); }
   .jumps { grid-column: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   .jump { white-space: nowrap; }
-  .tabs { justify-content: flex-start; gap: 4px 24px; }
+  .tabs { gap: 0 18px; }
   .tools input[type=search], .tools select { flex: 1 1 100%; max-width: none; }
   /* La fiche devient un volet en bas de l'écran, ouvert au choix d'un élément. */
   .detail { display: none; position: fixed; inset: auto 0 0; top: auto; z-index: 8; max-height: 78vh; min-height: 0; padding: 18px 22px 26px; background: var(--eau); border-top: 1px solid var(--trait); box-shadow: 0 -20px 60px #000000b3; }
