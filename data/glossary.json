@@ -529,5 +529,9 @@
   "GG_S_GHOST_GALIEN": {"src":"CP3/GG_S_GHOST_GALIEN","en":"Dreamborn god of heroic hearts","fr":"Dieu né des rêves de coeurs héroïques"},
   "GG_S_GRIM": {"src":"CP3/GG_S_GRIM","en":"Travelling god of the troupe","fr":"Dieu errant de la troupe"},
   "GG_S_GHOST_GORB": {"src":"CP3/GG_S_GHOST_GORB","en":"Dreamborn god of the beyond","fr":"Dieu né des rêves de l’au-delà"},
-  "GG_S_LOBSTERLANCER": {"src":"CP3/GG_S_LOBSTERLANCER","en":"Gallant god of the arena","fr":"Dieu galant de l’arène"}
+  "GG_S_LOBSTERLANCER": {"src":"CP3/GG_S_LOBSTERLANCER","en":"Gallant god of the arena","fr":"Dieu galant de l’arène"},
+  "ENDING_A": {"src": "Achievements/ENDING_A_TITLE", "en": "The Hollow Knight", "fr": "Hollow Knight"},
+  "ENDING_B": {"src": "Achievements/ENDING_B_TITLE", "en": "Sealed Siblings", "fr": "Frères et soeurs scellés"},
+  "ENDING_C": {"src": "Achievements/ENDING_C_TITLE", "en": "Dream No More", "fr": "Fin des rêves"},
+  "ABSOLUTE_RADIANCE": {"src": "Titles/ABSOLUTE_RADIANCE_MAIN", "en": "Absolute Radiance", "fr": "Radiance véritable"}
 }

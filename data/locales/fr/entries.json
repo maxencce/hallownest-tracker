@@ -1125,5 +1125,11 @@
     "killedGodseekerMask": ["Journal : {J_GODSEEKER_MASK}","{LAND_OF_STORMS} : tous les panthéons et liens."],
     "zoteStatueWallBroken": ["Intrus découvert","{HALL_OF_GODS} : statue de {J_ZOTE}, en haut à droite."],
     "ordealAchieved": ["{ETERNAL_ORDEAL}","Bats 57 Zotelings."]
+  },
+  "endings": {
+    "killedHollowKnight": ["Fin « {ENDING_A} »", "{CROSSROADS} : {EGG_TEMPLE}, après les trois Rêveurs. Bats {HOLLOW_KNIGHT}. Le {VOID_HEART} rend cette fin impossible : fais-la avant."],
+    "gotShadeCharm": ["{VOID_HEART}", "{ABYSS} : {BIRTHPLACE}, tout en bas, avec {KINGSOUL} équipée. Frappe l’oeuf avec l’{DREAM_NAIL}. Nécessaire pour les fins suivantes."],
+    "killedFinalBoss": ["{ENDING_C}", "{CROSSROADS} : {EGG_TEMPLE}. Quand {J_HORNET} immobilise {HOLLOW_KNIGHT}, frappe-le avec l’{AWOKEN_NAIL}, puis bats la {RADIANCE}. Sans l’{DREAM_NAIL} à ce moment, c’est la fin « {ENDING_B} »."],
+    "pantheonHallownest": ["{EMBRACE_VOID}", "{GODHOME} : cinquième porte, {PANTHEON5}. Ouverte par les quatre premiers panthéons et le {VOID_HEART}. Finale : {ABSOLUTE_RADIANCE}. Une {DELICATE_FLOWER} donnée avant à la {GODSEEKER} change la scène finale, et la version sans fleur n’est alors plus possible."]
   }
 }

@@ -29,6 +29,9 @@ const HARD = {
   p1: pd => pd.bossDoorStateTier1?.completed,
   p2: pd => pd.bossDoorStateTier2?.completed,
   p3: pd => pd.bossDoorStateTier3?.completed,
+  p4: pd => pd.bossDoorStateTier4?.completed,
+  kingsoul: pd => pd.gotQueenFragment && pd.gotKingFragment,
+  voidheart: pd => pd.gotShadeCharm,
 };
 
 const SOFT = {

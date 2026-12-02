@@ -5,7 +5,8 @@
     {"id":"secrets","sections":["secretRooms","worldInteractions","essentialsWorldInteractions"]},
     {"id":"feats","sections":["essentialsBosses","achievementsBosses","achievementsCollectibles","achievementsWorldInteractions"]},
     {"id":"journal","sections":["huntersJournal","huntersJournalOptional"]},
-    {"id":"godhome","sections":["pantheonOfTheMaster","pantheonOfTheArtist","pantheonOfTheSage","pantheonOfTheKnight","pantheonOfHallownest","hallOfGods","godhomeStatistics"]}
+    {"id":"godhome","sections":["pantheonOfTheMaster","pantheonOfTheArtist","pantheonOfTheSage","pantheonOfTheKnight","pantheonOfHallownest","hallOfGods","godhomeStatistics"]},
+    {"id":"story","sections":["endings"]}
   ],
   "sections": {
     "bosses": { "pct": 1, "entries": [
@@ -1134,6 +1135,12 @@
       {"k":"killedGodseekerMask","c":{"t":"pd","f":"killedGodseekerMask"},"w":"Weathered_Mask"},
       {"k":"zoteStatueWallBroken","c":{"t":"pd","f":"zoteStatueWallBroken"},"w":"Hall_of_Gods#Zote"},
       {"k":"ordealAchieved","c":{"t":"pd","f":"ordealAchieved"},"w":"Eternal_Ordeal"}
+    ] },
+    "endings": { "pct": 0, "entries": [
+      {"k":"killedHollowKnight","c":{"t":"pd","f":"killedHollowKnight"},"t":4,"w":"Endings_(Hollow_Knight)"},
+      {"k":"gotShadeCharm","c":{"t":"pd","f":"gotShadeCharm"},"t":2,"r":["kingsoul"],"w":"Void_Heart"},
+      {"k":"killedFinalBoss","c":{"t":"pd","f":"killedFinalBoss"},"t":4,"r":["voidheart","awoken"],"w":"Radiance"},
+      {"k":"pantheonHallownest","c":{"t":"obj","f":"bossDoorStateTier5","p":"completed","base":"unlocked"},"t":5,"r":["voidheart","p4"],"w":"Pantheon_of_Hallownest"}
     ] }
   }
 }

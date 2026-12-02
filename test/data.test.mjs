@@ -58,7 +58,7 @@ test('chaque message utilisé dans le code existe', () => {
   for (const dir of ['src', 'public/js']) {
     for (const file of fs.readdirSync(path.join(ROOT, dir), { recursive: true }).filter(f => /\.m?js$/.test(f))) {
       const code = fs.readFileSync(path.join(ROOT, dir, file), 'utf8');
-      for (const [, key] of code.matchAll(/'((?:detail|tip|trip|next|then|blocked|stat|essence|map|toast|error|live|ago|completion|abilities|grid|game|mark|status|map|filter|search|zone|sheet|stats|tabs)\.[a-zA-Z.]+)'/g)) assert.ok(key in ui, `${file} : ${key}`);
+      for (const [, key] of code.matchAll(/'((?:detail|tip|trip|next|then|blocked|stat|essence|map|toast|error|live|ago|completion|abilities|grid|game|mark|status|map|filter|search|zone|sheet|stats|tabs|story)\.[a-zA-Z.]+)'/g)) assert.ok(key in ui, `${file} : ${key}`);
     }
   }
 });

@@ -1,5 +1,5 @@
 // Prochain objectif conseillé, suite, éléments bloqués et conseils de ressources.
-import { completionSections } from './completion.mjs';
+import { adviceSections } from './completion.mjs';
 import { entryRef, msg } from './message.mjs';
 import { geoCost, missingRequirements } from './requirements.mjs';
 import { DONE, NA, PARTIAL } from './status.mjs';
@@ -25,7 +25,7 @@ function score(entry, status, soft) {
 
 function classify(pd, catalog, res) {
   const ready = [], blocked = [];
-  for (const sk of completionSections(catalog)) {
+  for (const sk of adviceSections(catalog)) {
     catalog.sections[sk].entries.forEach((entry, i) => {
       const [status, det = null] = res[sk][i];
       if (status === DONE || status === NA) return;

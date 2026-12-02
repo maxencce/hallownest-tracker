@@ -2,7 +2,7 @@ import { $, esc, img, ornament, setHtml, soul } from '../dom.js';
 import { completionMarks } from '../marks.js';
 import { zoneOfGame } from '../zones.js';
 
-const ENDINGS = ['hollowKnight', 'voidHeart', 'radiance'];
+const STORY = 'endings';
 let played = false; // l'allumage des âmes ne se joue qu'une fois
 
 function markLabel({ i18n }, mark) {
@@ -37,12 +37,23 @@ function legendHtml({ i18n }, groups) {
 }
 
 function notes({ i18n }, stats) {
-  const endings = ENDINGS.filter(id => stats.endings[id]).map(id => i18n.t(`ending.${id}`));
   return [
     stats.gamePct !== Math.floor(stats.pct) && i18n.t('completion.pending', { pct: stats.gamePct }),
     stats.steelSoul && `${i18n.term('STEEL_SOUL')}.`,
-    endings.length && i18n.t('completion.endings', { list: endings.join(', ') }),
   ].filter(Boolean).join(' ');
+}
+
+/** Les étapes de la fin du jeu, au-delà du 112 % : une âme chacune. */
+function storyHtml({ i18n, catalog, state }) {
+  if (!state.res[STORY]) return '';
+  const blocked = new Set(state.advice.blocked.filter(b => b.sk === STORY).map(b => b.k));
+  const steps = catalog.entries(STORY).map((entry, i) => {
+    const [status] = state.res[STORY][i];
+    const shown = status === 'done' ? 'done' : blocked.has(entry.k) ? 'blocked' : 'available';
+    return `<li>${soul(shown)}${esc(i18n.name(STORY, entry.k))}</li>`;
+  });
+  const label = i18n.t('story.label', { list: catalog.entries(STORY).map((e, i) => `${i18n.name(STORY, e.k)} (${i18n.t(`status.${state.res[STORY][i][0]}`)})`).join(', ') });
+  return `<button type="button" class="story" data-jump="${STORY}" aria-label="${esc(label)}"><span>${esc(i18n.t('story.title'))}</span><ul>${steps.join('')}</ul></button>`;
 }
 
 export function renderCompletion(ctx, previous) {
@@ -51,6 +62,7 @@ export function renderCompletion(ctx, previous) {
   setHtml($('#completion'), `${ornament()}<p class="count" aria-label="${esc(i18n.t('completion.count', { pct: stats.pct }))}">${esc(stats.pct % 1 ? stats.pct.toFixed(1) : stats.pct)}</p>
     <div class="souls ${played ? '' : 'intro'}">${soulsHtml(ctx, groups, previous)}</div>
     <p class="readout"><span class="legend">${legendHtml(ctx, groups)}</span><span class="hovered" hidden></span></p>
+    ${storyHtml(ctx)}
     <p class="completion-note">${esc(notes(ctx, stats))}</p>`);
   played = true;
 }

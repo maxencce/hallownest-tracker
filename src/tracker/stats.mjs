@@ -39,6 +39,5 @@ export function computeStats(pd, pct) {
     zone: zoneOf(pd),
     bench: pd.respawnScene || '',
     version: pd.version || '',
-    endings: { hollowKnight: !!pd.killedHollowKnight, radiance: !!pd.killedFinalBoss, voidHeart: !!pd.gotShadeCharm },
   };
 }

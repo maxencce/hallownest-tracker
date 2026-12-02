@@ -45,6 +45,14 @@ test('les choix irréversibles rendent des éléments impossibles', () => {
   assert.equal(statusOf(result, 'items', 'fragileGreed_unbreakable')[0], 'na');
 });
 
+test('après le 112 %, le conseil passe aux fins du jeu', () => {
+  const story = run({ killedHollowKnight: true, gotQueenFragment: true, gotKingFragment: true, gotShadeCharm: false, killedFinalBoss: false }).advice;
+  assert.ok(![...story.blocked].some(b => b.k === 'gotShadeCharm'), 'l’Âme-royale suffit au Cœur du vide');
+  assert.deepEqual(story.blocked.find(b => b.k === 'killedFinalBoss').why, [{ m: 'req.voidheart' }, { m: 'req.awoken' }]);
+  const status = key => statusOf(run({ gotShadeCharm: true, bossDoorStateTier5: { unlocked: true, completed: false } }), 'endings', key)[0];
+  assert.deepEqual([status('gotShadeCharm'), status('pantheonHallownest')], ['done', 'partial']);
+});
+
 test('le plan Essence additionne les sources accessibles', () => {
   const { essence } = run({ dreamOrbs: 100, hasDreamNail: true });
   assert.equal(essence.projected, 100 + essence.available);

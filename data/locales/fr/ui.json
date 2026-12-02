@@ -11,9 +11,6 @@
   "ago.hours": "il y a {n} h",
   "ago.days": "il y a {n} j",
   "completion.pending": "Le jeu affiche {pct} %, il se mettra à jour au prochain enregistrement.",
-  "ending.hollowKnight": "fin {HOLLOW_KNIGHT}",
-  "ending.voidHeart": "{VOID_HEART}",
-  "ending.radiance": "fin {RADIANCE}",
   "stat.playTime": "Temps de jeu",
   "stat.geo": "Geo",
   "stat.geoShade": "{n} sur l’ombre",
@@ -252,7 +249,6 @@
   "index.label": "Sections",
   "completion.count": "{pct} % sur 112",
   "completion.complete": "Toutes les âmes sont allumées",
-  "completion.endings": "Déjà vu : {list}.",
   "completion.version": "Version du jeu {version}.",
   "mark.group": "{name} : {n} sur {max}",
   "mark.pieces": "{name} : {n} sur {max}",
@@ -288,5 +284,12 @@
   "sheet.allMaps": "Toutes les cartes",
   "status.blocked": "bloqué pour l’instant",
   "next.tips": {"one": "Voir {n} autre conseil", "other": "Voir {n} autres conseils"},
-  "game.browsing": "Choisis hollow_knight.exe dans la fenêtre qui s’ouvre."
+  "game.browsing": "Choisis hollow_knight.exe dans la fenêtre qui s’ouvre.",
+  "group.story": "Fins",
+  "section.endings": "Fins du jeu",
+  "req.kingsoul": "{KINGSOUL}",
+  "req.voidheart": "{VOID_HEART}",
+  "req.p4": "{PANTHEON4}",
+  "story.title": "Fins",
+  "story.label": "Fins du jeu : {list}"
 }

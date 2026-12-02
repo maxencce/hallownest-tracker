@@ -4,7 +4,11 @@ import { DONE } from './status.mjs';
 const COMPLETION_GROUP = 'p112';
 const PIECES = { maskShards: 4, vesselFragments: 3 }; // seuls les masques et réceptacles complets comptent
 
+const STORY_GROUP = 'story';
+
 export const completionSections = catalog => catalog.groups.find(g => g.id === COMPLETION_GROUP).sections;
+/** Ce que le conseil propose : le 112 %, puis les fins du jeu. */
+export const adviceSections = catalog => [...completionSections(catalog), ...(catalog.groups.find(g => g.id === STORY_GROUP)?.sections ?? [])];
 
 export function computeCompletion(catalog, res) {
   const sectionPct = {};

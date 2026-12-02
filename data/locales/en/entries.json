@@ -1125,5 +1125,11 @@
     "killedGodseekerMask": ["Journal: {J_GODSEEKER_MASK}","{LAND_OF_STORMS}: all Pantheons and bindings."],
     "zoteStatueWallBroken": ["Intruder discovered","{HALL_OF_GODS}: {J_ZOTE} statue, upper right."],
     "ordealAchieved": ["{ETERNAL_ORDEAL}","Defeat 57 Zotelings."]
+  },
+  "endings": {
+    "killedHollowKnight": ["“{ENDING_A}” ending", "{CROSSROADS}: {EGG_TEMPLE}, after the three Dreamers. Defeat the {HOLLOW_KNIGHT}. The {VOID_HEART} makes this ending impossible: do it first."],
+    "gotShadeCharm": ["{VOID_HEART}", "{ABYSS}: {BIRTHPLACE}, at the very bottom, with {KINGSOUL} equipped. Hit the egg with the {DREAM_NAIL}. Needed for the next endings."],
+    "killedFinalBoss": ["“{ENDING_C}” ending", "{CROSSROADS}: {EGG_TEMPLE}. When {J_HORNET} holds the {HOLLOW_KNIGHT} down, hit them with the {AWOKEN_NAIL}, then defeat the {RADIANCE}. Without the {DREAM_NAIL} at that moment, you get the “{ENDING_B}” ending."],
+    "pantheonHallownest": ["“{EMBRACE_VOID}” ending", "{GODHOME}: fifth door, {PANTHEON5}. Opened by the first four Pantheons and the {VOID_HEART}. Final: {ABSOLUTE_RADIANCE}. A {DELICATE_FLOWER} given to the {GODSEEKER} beforehand changes the final scene, and the version without the flower is then no longer possible."]
   }
 }

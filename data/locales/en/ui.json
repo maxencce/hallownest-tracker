@@ -11,9 +11,6 @@
   "ago.hours": "{n} h ago",
   "ago.days": "{n} d ago",
   "completion.pending": "The game shows {pct}%, it will catch up on the next save.",
-  "ending.hollowKnight": "The {HOLLOW_KNIGHT} ending",
-  "ending.voidHeart": "{VOID_HEART}",
-  "ending.radiance": "{RADIANCE} ending",
   "stat.playTime": "Play time",
   "stat.geo": "Geo",
   "stat.geoShade": "{n} on your shade",
@@ -252,7 +249,6 @@
   "index.label": "Sections",
   "completion.count": "{pct}% out of 112",
   "completion.complete": "Every soul is lit",
-  "completion.endings": "Seen so far: {list}.",
   "completion.version": "Game version {version}.",
   "mark.group": "{name}: {n} of {max}",
   "mark.pieces": "{name}: {n} of {max}",
@@ -288,5 +284,12 @@
   "sheet.allMaps": "All maps",
   "status.blocked": "blocked for now",
   "next.tips": {"one": "Show {n} more tip", "other": "Show {n} more tips"},
-  "game.browsing": "Choose hollow_knight.exe in the window that opens."
+  "game.browsing": "Choose hollow_knight.exe in the window that opens.",
+  "group.story": "Endings",
+  "section.endings": "Game endings",
+  "req.kingsoul": "{KINGSOUL}",
+  "req.voidheart": "{VOID_HEART}",
+  "req.p4": "{PANTHEON4}",
+  "story.title": "Endings",
+  "story.label": "Game endings: {list}"
 }
