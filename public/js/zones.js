@@ -43,6 +43,7 @@ export class ZoneIndex {
   constructor(i18n, catalog) {
     const places = ZONES.flatMap(zone => [zone, ...INSIDE[zone]].map(id => [i18n.term(id), zone]));
     for (const group of catalog.groups) for (const section of group.sections) for (const entry of catalog.entries(section)) {
+      if (entry.c?.t === 'steam') continue; // un succès Steam décrit un exploit, pas un lieu
       this.#zones.set(`${section}.${entry.k}`, this.#find(places, i18n.hint(section, entry.k), entry.npc, MULTI.has(section)));
     }
   }

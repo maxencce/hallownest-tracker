@@ -17,9 +17,10 @@ Your browser opens on http://localhost:4112. Keep the window open while you play
 - Completion computed from your save, next to the value shown by the game.
 - **Suggested next goal**: the easiest thing you can do right now. Purchases from the same NPC are grouped into one trip.
 - What is blocked and why, resource tips, Essence plan, missing abilities.
-- 1035 items in 6 tabs: 112 %, collection, secrets, bosses, Hunter's Journal, Godhome.
+- 1102 items in 8 tabs: 112 %, collection, secrets, bosses, Hunter's Journal, Godhome, endings, Steam achievements.
 - Click an item to open its sheet: where it is, what blocks it, and the map from the [Hollow Knight Wiki](https://hollowknight.wiki) (needs Internet).
 - **Around you**: what is left in your current area, in one click. Search with `/`, browse with the arrow keys.
+- **Steam achievements**: the 63 achievements of your Steam account, read from the Steam client on your computer, with your progress from the save and the ones that need a new run.
 - English and French, using the game's official names.
 - Game icons, read from your own copy of the game at first launch (a few seconds). If the game is not found, the page asks for its folder or `.exe`. They are not distributed here.
 
@@ -27,7 +28,7 @@ Your browser opens on http://localhost:4112. Keep the window open while you play
 
 - Read-only: the tracker never writes to your save folder.
 - It only listens on your own computer (`127.0.0.1`) and sends nothing anywhere. The only outgoing requests fetch wiki pages and images, when you open an item or a map.
-- The game folder is only read. Icons and wiki results are cached in your user cache folder.
+- The game folder and the Steam achievement files (`Steam/appcache/stats`) are only read. Icons and wiki results are cached in your user cache folder.
 
 The game saves at benches, on quit, and after some events: the tracker follows that pace.
 

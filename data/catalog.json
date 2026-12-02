@@ -6,7 +6,8 @@
     {"id":"feats","sections":["essentialsBosses","achievementsBosses","achievementsCollectibles","achievementsWorldInteractions"]},
     {"id":"journal","sections":["huntersJournal","huntersJournalOptional"]},
     {"id":"godhome","sections":["pantheonOfTheMaster","pantheonOfTheArtist","pantheonOfTheSage","pantheonOfTheKnight","pantheonOfHallownest","hallOfGods","godhomeStatistics"]},
-    {"id":"story","sections":["endings"]}
+    {"id":"story","sections":["endings"]},
+    {"id":"steam","sections":["steamCollection","steamBosses","steamStory","steamChoices","steamGodhome","steamChallenges"]}
   ],
   "sections": {
     "bosses": { "pct": 1, "entries": [
@@ -1141,6 +1142,81 @@
       {"k":"gotShadeCharm","c":{"t":"pd","f":"gotShadeCharm"},"t":2,"r":["kingsoul"],"w":"Void_Heart"},
       {"k":"killedFinalBoss","c":{"t":"pd","f":"killedFinalBoss"},"t":4,"r":["voidheart","awoken"],"w":"Radiance"},
       {"k":"pantheonHallownest","c":{"t":"obj","f":"bossDoorStateTier5","p":"completed","base":"unlocked"},"t":5,"r":["voidheart","p4"],"w":"Pantheon_of_Hallownest"}
+    ] },
+    "steamCollection": { "pct": 0, "entries": [
+      {"k":"CHARMED","c":{"t":"steam","a":"CHARMED","p":{"t":"count","f":"charmsOwned","max":1}},"w":"Charms"},
+      {"k":"ENCHANTED","c":{"t":"steam","a":"ENCHANTED","p":{"t":"count","f":"charmsOwned","max":20}},"w":"Charms"},
+      {"k":"BLESSED","c":{"t":"steam","a":"BLESSED","p":{"t":"same","ref":"salubraBlessing"}},"w":"Salubra's_Blessing"},
+      {"k":"PROTECTED","c":{"t":"steam","a":"PROTECTED","p":{"t":"fn","n":"maskShards","max":4}},"w":"Mask_Shard"},
+      {"k":"MASKED","c":{"t":"steam","a":"MASKED","p":{"t":"fn","n":"maskShards","max":16}},"w":"Mask_Shard"},
+      {"k":"SOULFUL","c":{"t":"steam","a":"SOULFUL","p":{"t":"fn","n":"vesselFragments","max":3}},"w":"Vessel_Fragment"},
+      {"k":"WORLDSOUL","c":{"t":"steam","a":"WORLDSOUL","p":{"t":"fn","n":"vesselFragments","max":9}},"w":"Vessel_Fragment"},
+      {"k":"ATTUNEMENT","c":{"t":"steam","a":"ATTUNEMENT","p":{"t":"count","f":"dreamOrbs","max":600}},"w":"Essence"},
+      {"k":"AWAKENING","c":{"t":"steam","a":"AWAKENING","p":{"t":"same","ref":"dreamNailUpgraded"}},"w":"Dream_Nail#Awoken_Dream_Nail"},
+      {"k":"ASCENSION","c":{"t":"steam","a":"ASCENSION","p":{"t":"same","ref":"mothDeparted"}},"w":"Seer"},
+      {"k":"GRUBFRIEND","c":{"t":"steam","a":"GRUBFRIEND","p":{"t":"count","f":"grubsCollected","max":23}},"w":"Grub"},
+      {"k":"METAMORPHOSIS","c":{"t":"steam","a":"METAMORPHOSIS","p":{"t":"count","f":"grubsCollected","max":46}},"w":"Grub"},
+      {"k":"STAG_STATION_HALF","c":{"t":"steam","a":"STAG_STATION_HALF"},"w":"Stag_Station"},
+      {"k":"STAG_STATION_ALL","c":{"t":"steam","a":"STAG_STATION_ALL","p":{"t":"same","ref":"stagStationsOpened"}},"w":"Stag_Station"},
+      {"k":"MAP","c":{"t":"steam","a":"MAP","p":{"t":"same","ref":"areaMaps"}},"w":"Map_and_Quill#Maps"},
+      {"k":"HUNTER_1","c":{"t":"steam","a":"HUNTER_1","p":{"t":"fn","n":"keenHunter"}},"w":"Hunter's_Journal"},
+      {"k":"HUNTER_2","c":{"t":"steam","a":"HUNTER_2","p":{"t":"fn","n":"trueHunter"}},"w":"Hunter's_Mark"}
+    ] },
+    "steamBosses": { "pct": 0, "entries": [
+      {"k":"FK_DEFEAT","c":{"t":"steam","a":"FK_DEFEAT","p":{"t":"same","ref":"falseKnightDefeated"}},"w":"False_Knight"},
+      {"k":"DREAM_FK","c":{"t":"steam","a":"DREAM_FK","p":{"t":"same","ref":"falseKnightDreamDefeated"}},"w":"Failed_Champion"},
+      {"k":"HORNET_1","c":{"t":"steam","a":"HORNET_1","p":{"t":"same","ref":"hornet1Defeated"}},"w":"Hornet_Protector"},
+      {"k":"HORNET_2","c":{"t":"steam","a":"HORNET_2","p":{"t":"same","ref":"hornetOutskirtsDefeated"}},"w":"Hornet_Sentinel"},
+      {"k":"SOUL_MASTER_DEFEAT","c":{"t":"steam","a":"SOUL_MASTER_DEFEAT","p":{"t":"same","ref":"mageLordDefeated"}},"w":"Soul_Master"},
+      {"k":"DREAM_SOUL_MASTER_DEFEAT","c":{"t":"steam","a":"DREAM_SOUL_MASTER_DEFEAT","p":{"t":"same","ref":"mageLordDreamDefeated"}},"w":"Soul_Tyrant"},
+      {"k":"BROKEN_VESSEL","c":{"t":"steam","a":"BROKEN_VESSEL","p":{"t":"same","ref":"killedInfectedKnight"}},"w":"Broken_Vessel"},
+      {"k":"DREAM_BROKEN_VESSEL","c":{"t":"steam","a":"DREAM_BROKEN_VESSEL","p":{"t":"same","ref":"infectedKnightDreamDefeated"}},"w":"Lost_Kin"},
+      {"k":"DUNG_DEFENDER","c":{"t":"steam","a":"DUNG_DEFENDER","p":{"t":"same","ref":"defeatedDungDefender"}},"w":"Dung_Defender"},
+      {"k":"WHITE_DEFENDER","c":{"t":"steam","a":"WHITE_DEFENDER","p":{"t":"same","ref":"whiteDefenderDefeated"}},"w":"White_Defender"},
+      {"k":"MANTIS_LORDS","c":{"t":"steam","a":"MANTIS_LORDS","p":{"t":"same","ref":"defeatedMantisLords"}},"w":"Mantis_Lords"},
+      {"k":"COLLECTOR","c":{"t":"steam","a":"COLLECTOR","p":{"t":"same","ref":"collectorDefeated"}},"w":"Collector"},
+      {"k":"TRAITOR_LORD","c":{"t":"steam","a":"TRAITOR_LORD","p":{"t":"same","ref":"killedTraitorLord"}},"w":"Traitor_Lord"},
+      {"k":"GRIMM","c":{"t":"steam","a":"GRIMM","p":{"t":"same","ref":"killedGrimm"}},"w":"Grimm"},
+      {"k":"NIGHTMARE_GRIMM","c":{"t":"steam","a":"NIGHTMARE_GRIMM","p":{"t":"fn","n":"ritual"}},"w":"Nightmare_King_Grimm"},
+      {"k":"ZOTE","c":{"t":"steam","a":"ZOTE","p":{"t":"fn","n":"rivalry"}},"w":"Zote_the_Mighty"},
+      {"k":"GREY_PRINCE","c":{"t":"steam","a":"GREY_PRINCE","p":{"t":"fn","n":"greyPrince"}},"w":"Grey_Prince_Zote"},
+      {"k":"COLOSSEUM_1","c":{"t":"steam","a":"COLOSSEUM_1","p":{"t":"same","ref":"colosseumBronzeCompleted"}},"w":"Trial_of_the_Warrior"},
+      {"k":"COLOSSEUM_2","c":{"t":"steam","a":"COLOSSEUM_2","p":{"t":"same","ref":"colosseumSilverCompleted"}},"w":"Trial_of_the_Conqueror"},
+      {"k":"COLOSSEUM_3","c":{"t":"steam","a":"COLOSSEUM_3","p":{"t":"same","ref":"colosseumGoldCompleted"}},"w":"Trial_of_the_Fool"}
+    ] },
+    "steamStory": { "pct": 0, "entries": [
+      {"k":"TEACHER","c":{"t":"steam","a":"TEACHER","p":{"t":"same","ref":"monomonDefeated"}},"w":"Monomon"},
+      {"k":"WATCHER","c":{"t":"steam","a":"WATCHER","p":{"t":"same","ref":"lurienDefeated"}},"w":"Lurien"},
+      {"k":"BEAST","c":{"t":"steam","a":"BEAST","p":{"t":"same","ref":"hegemolDefeated"}},"w":"Herrah"},
+      {"k":"ENDING_A","c":{"t":"steam","a":"ENDING_A","p":{"t":"same","ref":"killedHollowKnight"}},"w":"Hollow_Knight"},
+      {"k":"ENDING_B","c":{"t":"steam","a":"ENDING_B"},"w":"Endings_(Hollow_Knight)"},
+      {"k":"ENDING_C","c":{"t":"steam","a":"ENDING_C","p":{"t":"same","ref":"killedFinalBoss"}},"w":"Radiance"},
+      {"k":"VOID","c":{"t":"steam","a":"VOID","p":{"t":"same","ref":"gotShadeCharm"}},"w":"Void_Heart"}
+    ] },
+    "steamChoices": { "pct": 0, "entries": [
+      {"k":"NEGLECT","c":{"t":"steam","a":"NEGLECT","p":{"t":"fn","n":"neglect"}},"w":"Zote_the_Mighty"},
+      {"k":"NAILSMITH_KILL","c":{"t":"steam","a":"NAILSMITH_KILL","p":{"t":"fn","n":"purity"}},"w":"Nailsmith"},
+      {"k":"NAILSMITH_SPARE","c":{"t":"steam","a":"NAILSMITH_SPARE","p":{"t":"fn","n":"happyCouple"}},"w":"Nailsmith"},
+      {"k":"QUIRREL_EPILOGUE","c":{"t":"steam","a":"QUIRREL_EPILOGUE","p":{"t":"same","ref":"quirrelEpilogueCompleted"}},"w":"Quirrel"},
+      {"k":"MOURNER","c":{"t":"steam","a":"MOURNER","p":{"t":"same","ref":"xunRewardGiven"}},"w":"Grey_Mourner"},
+      {"k":"MR_MUSHROOM","c":{"t":"steam","a":"MR_MUSHROOM","p":{"t":"fn","n":"mushroom"}},"w":"Mr._Mushroom"},
+      {"k":"BANISHMENT","c":{"t":"steam","a":"BANISHMENT","p":{"t":"fn","n":"banishment"}},"w":"Brumm"}
+    ] },
+    "steamGodhome": { "pct": 0, "entries": [
+      {"k":"PANTHEON1","c":{"t":"steam","a":"PANTHEON1","p":{"t":"same","ref":"pantheonMaster"}},"w":"Pantheon_of_the_Master"},
+      {"k":"PANTHEON2","c":{"t":"steam","a":"PANTHEON2","p":{"t":"same","ref":"pantheonArtist"}},"w":"Pantheon_of_the_Artist"},
+      {"k":"PANTHEON3","c":{"t":"steam","a":"PANTHEON3","p":{"t":"same","ref":"pantheonSage"}},"w":"Pantheon_of_the_Sage"},
+      {"k":"PANTHEON4","c":{"t":"steam","a":"PANTHEON4","p":{"t":"same","ref":"pantheonKnight"}},"w":"Pantheon_of_the_Knight"},
+      {"k":"ENDINGD","c":{"t":"steam","a":"ENDINGD","p":{"t":"same","ref":"pantheonHallownest"}},"w":"Pantheon_of_Hallownest"}
+    ] },
+    "steamChallenges": { "pct": 0, "entries": [
+      {"k":"COMPLETION","c":{"t":"steam","a":"COMPLETION","p":{"t":"gte","f":"completionPercentage","v":100}},"w":"Achievements"},
+      {"k":"COMPLETIONGG","c":{"t":"steam","a":"COMPLETIONGG","p":{"t":"gte","f":"completionPercentage","v":112}},"w":"Achievements"},
+      {"k":"SPEEDRUN_1","c":{"t":"steam","a":"SPEEDRUN_1","p":{"t":"fn","n":"timeLimit","h":10}},"w":"Achievements"},
+      {"k":"SPEEDRUN_2","c":{"t":"steam","a":"SPEEDRUN_2","p":{"t":"fn","n":"timeLimit","h":5}},"w":"Achievements"},
+      {"k":"SPEED_COMPLETION","c":{"t":"steam","a":"SPEED_COMPLETION","p":{"t":"fn","n":"timeLimit","h":20}},"w":"Achievements"},
+      {"k":"STEELSOUL","c":{"t":"steam","a":"STEELSOUL","p":{"t":"fn","n":"steelSoul"}},"w":"Steel_Soul"},
+      {"k":"STEELSOUL_COMPLETION","c":{"t":"steam","a":"STEELSOUL_COMPLETION","p":{"t":"fn","n":"steelSoul"}},"w":"Steel_Soul"}
     ] }
   }
 }

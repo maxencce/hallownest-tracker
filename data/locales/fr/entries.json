@@ -1131,5 +1131,80 @@
     "gotShadeCharm": ["{VOID_HEART}", "{ABYSS} : {BIRTHPLACE}, tout en bas, avec {KINGSOUL} équipée. Frappe l’oeuf avec l’{DREAM_NAIL}. Nécessaire pour les fins suivantes."],
     "killedFinalBoss": ["{ENDING_C}", "{CROSSROADS} : {EGG_TEMPLE}. Quand {J_HORNET} immobilise {HOLLOW_KNIGHT}, frappe-le avec l’{AWOKEN_NAIL}, puis bats la {RADIANCE}. Sans l’{DREAM_NAIL} à ce moment, c’est la fin « {ENDING_B} »."],
     "pantheonHallownest": ["{EMBRACE_VOID}", "{GODHOME} : cinquième porte, {PANTHEON5}. Ouverte par les quatre premiers panthéons et le {VOID_HEART}. Finale : {ABSOLUTE_RADIANCE}. Une {DELICATE_FLOWER} donnée avant à la {GODSEEKER} change la scène finale, et la version sans fleur n’est alors plus possible."]
+  },
+  "steamCollection": {
+    "CHARMED": ["Charmé", "Obtenir votre premier Charme"],
+    "ENCHANTED": ["Enchanté", "Obtenir la moitié des Charmes d’Hallownest"],
+    "BLESSED": ["Béni", "Obtenir tous les Charmes et recevoir la bénédiction de Salubra"],
+    "PROTECTED": ["Protégé", "Obtenir 4 éclats de masque"],
+    "MASKED": ["Masqué", "Obtenir tous les éclats de masque"],
+    "SOULFUL": ["Âme entière", "Obtenir 3 fragments du réceptacle d’âme"],
+    "WORLDSOUL": ["Âme-monde", "Obtenir tous les fragments du réceptacle d’âme"],
+    "ATTUNEMENT": ["Harmonisation", "Récupérer 600 Essences"],
+    "AWAKENING": ["Éveil", "Récupérer 1500 Essences et réveiller l’Aiguillon des Rêves"],
+    "ASCENSION": ["Ascension", "Récupérer 2600 Essences et entendre les derniers mots de la Voyante"],
+    "GRUBFRIEND": ["Ami des larves", "Sauver la moitié des larves emprisonnées"],
+    "METAMORPHOSIS": ["Métamorphose", "Sauver toutes les larves emprisonnées"],
+    "STAG_STATION_HALF": ["Lien", "Ouvrir la moitié des Stations de Coléoptère d'Hallownest"],
+    "STAG_STATION_ALL": ["Espoir", "Ouvrir toutes les Stations de Coléoptère d’Hallownest et découvrir le Nid aux Coléoptères"],
+    "MAP": ["Cartographe", "Obtenir une carte de toutes les régions"],
+    "HUNTER_1": ["Chasseur habile", "Inscrire toutes les créatures d’Hallownest dans le Journal du Chasseur"],
+    "HUNTER_2": ["Véritable chasseur", "Recevoir la Marque du Chasseur"]
+  },
+  "steamBosses": {
+    "FK_DEFEAT": ["Tromperie", "Vaincre le Faux Chevalier"],
+    "DREAM_FK": ["Force", "Vaincre le Champion Raté"],
+    "HORNET_1": ["Test de volonté", "Vaincre Hornet dans le Vertchemin"],
+    "HORNET_2": ["Preuve de volonté", "Vaincre Hornet aux Frontières du Royaume"],
+    "SOUL_MASTER_DEFEAT": ["Illumination", "Vaincre le Maître d’Âme"],
+    "DREAM_SOUL_MASTER_DEFEAT": ["Mortalité", "Vaincre le Tyran d’Âme"],
+    "BROKEN_VESSEL": ["Libération", "Vaincre le Vaisseau Brisé"],
+    "DREAM_BROKEN_VESSEL": ["Paix", "Vaincre le Proche Disparu"],
+    "DUNG_DEFENDER": ["Honneur", "Vaincre le Défenseur Bousier"],
+    "WHITE_DEFENDER": ["Souvenir", "Vaincre le Protecteur Blanc"],
+    "MANTIS_LORDS": ["Respect", "Vaincre les Dames Mante"],
+    "COLLECTOR": ["Obsession", "Vaincre le Collecteur"],
+    "TRAITOR_LORD": ["Exécution", "Vaincre le Seigneur Traître"],
+    "GRIMM": ["Performance Grandiose", "Vaincre Grimm, le chef de la troupe"],
+    "NIGHTMARE_GRIMM": ["Rituel", "Vaincre le Roi des Cauchemars et compléter le Rituel"],
+    "ZOTE": ["Rivalité", "Vaincre Zote dans le Colisée des Fous"],
+    "GREY_PRINCE": ["Sombre Romance", "Vaincre Zote le Prince Gris"],
+    "COLOSSEUM_1": ["Guerrier", "Réussir l’Épreuve des Guerriers"],
+    "COLOSSEUM_2": ["Conquérant", "Réussir l’Épreuve du Conquérant"],
+    "COLOSSEUM_3": ["Fou", "Réussir l’Épreuve du Fou"]
+  },
+  "steamStory": {
+    "TEACHER": ["Érudite", "Détruire Monomon l’Érudite"],
+    "WATCHER": ["Veilleur", "Détruire Lurien le Veilleur"],
+    "BEAST": ["Bête", "Détruire Herrah la Bête"],
+    "ENDING_A": ["Hollow Knight", "Vaincre Hollow Knight et devenir le Vaisseau"],
+    "ENDING_B": ["Frères et soeurs scellés", "Vaincre Hollow Knight avec l’aide d’Hornet"],
+    "ENDING_C": ["Fin des rêves", "Vaincre Radiance et consumer la lumière"],
+    "VOID": ["Vide", "Se souvenir du passé et unir le Vide"]
+  },
+  "steamChoices": {
+    "NEGLECT": ["Négligence", "Laisser Zote mourir"],
+    "NAILSMITH_KILL": ["Pureté", "Tuer le Maître d’Aiguillons avec l’Aiguillon Pur"],
+    "NAILSMITH_SPARE": ["Couple heureux", "Permettre au Maître d’Aiguillon de trouver une nouvelle vocation"],
+    "QUIRREL_EPILOGUE": ["Témoin", "Passer un dernier moment avec Quirrel"],
+    "MOURNER": ["Réconfort", "Apporter la paix à l’Endeuillée Grise"],
+    "MR_MUSHROOM": ["La fin d’une ère", "Aider l'Hérald à aller de l'avant"],
+    "BANISHMENT": ["Bannissement", "Bannir la troupe Grimm d’Hallownest"]
+  },
+  "steamGodhome": {
+    "PANTHEON1": ["Fraternité", "Compléter le Panthéon du Maître"],
+    "PANTHEON2": ["Inspiration", "Compléter le Panthéon du Peintre"],
+    "PANTHEON3": ["Concentration", "Compléter le Panthéon du Grand Maître"],
+    "PANTHEON4": ["Âme et Ombre", "Compléter le Panthéon du Chevalier"],
+    "ENDINGD": ["Accepter le vide", "Faites votre ascension au panthéon d’Hallownest et prenez votre place au sommet"]
+  },
+  "steamChallenges": {
+    "COMPLETION": ["Achèvement", "Terminer le jeu à 100% et tuer le boss final"],
+    "COMPLETIONGG": ["Achèvement pur", "Terminer le jeu à 112%."],
+    "SPEEDRUN_1": ["Speedrun 1", "Terminer le jeu en moins de 10 heures"],
+    "SPEEDRUN_2": ["Speedrun 2", "Terminer le jeu en moins de 5 heures"],
+    "SPEED_COMPLETION": ["Temps de jeu", "Terminer le jeu à 100% et finir le jeu en moins de 20 heures"],
+    "STEELSOUL": ["Âme d’acier", "Terminer le jeu en mode Âme d’acier"],
+    "STEELSOUL_COMPLETION": ["Coeur d’Acier", "Terminer le jeu à 100% et finir le jeu en mode Âme d’Acier"]
   }
 }

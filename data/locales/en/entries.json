@@ -1131,5 +1131,80 @@
     "gotShadeCharm": ["{VOID_HEART}", "{ABYSS}: {BIRTHPLACE}, at the very bottom, with {KINGSOUL} equipped. Hit the egg with the {DREAM_NAIL}. Needed for the next endings."],
     "killedFinalBoss": ["“{ENDING_C}” ending", "{CROSSROADS}: {EGG_TEMPLE}. When {J_HORNET} holds the {HOLLOW_KNIGHT} down, hit them with the {AWOKEN_NAIL}, then defeat the {RADIANCE}. Without the {DREAM_NAIL} at that moment, you get the “{ENDING_B}” ending."],
     "pantheonHallownest": ["“{EMBRACE_VOID}” ending", "{GODHOME}: fifth door, {PANTHEON5}. Opened by the first four Pantheons and the {VOID_HEART}. Final: {ABSOLUTE_RADIANCE}. A {DELICATE_FLOWER} given to the {GODSEEKER} beforehand changes the final scene, and the version without the flower is then no longer possible."]
+  },
+  "steamCollection": {
+    "CHARMED": ["Charmed", "Acquire your first Charm"],
+    "ENCHANTED": ["Enchanted", "Acquire half of Hallownest's Charms"],
+    "BLESSED": ["Blessed", "Acquire all Charms and receive Salubra's blessing"],
+    "PROTECTED": ["Protected", "Acquire 4 Mask Shards"],
+    "MASKED": ["Masked", "Acquire all Mask Shards"],
+    "SOULFUL": ["Soulful", "Acquire 3 Vessel Fragments"],
+    "WORLDSOUL": ["Worldsoul", "Acquire all Vessel Fragments"],
+    "ATTUNEMENT": ["Attunement", "Collect 600 Essence"],
+    "AWAKENING": ["Awakening", "Collect 1800 Essence and awaken the Dream Nail"],
+    "ASCENSION": ["Ascension", "Collect 2400 Essence and hear the Seer's final words"],
+    "GRUBFRIEND": ["Grubfriend", "Rescue half of the imprisoned grubs"],
+    "METAMORPHOSIS": ["Metamorphosis", "Rescue all of the imprisoned grubs"],
+    "STAG_STATION_HALF": ["Connection", "Open half of Hallownest's Stag Stations"],
+    "STAG_STATION_ALL": ["Hope", "Open all of Hallownest's Stag Stations and discover the Stag Nest"],
+    "MAP": ["Cartographer", "Acquire a map of each area"],
+    "HUNTER_1": ["Keen Hunter", "Record all of Hallownest's creatures in the Hunter's Journal"],
+    "HUNTER_2": ["True Hunter", "Receive the Hunter's Mark"]
+  },
+  "steamBosses": {
+    "FK_DEFEAT": ["Falsehood", "Defeat the False Knight"],
+    "DREAM_FK": ["Strength", "Defeat the Failed Champion"],
+    "HORNET_1": ["Test of Resolve", "Defeat Hornet in Greenpath"],
+    "HORNET_2": ["Proof of Resolve", "Defeat Hornet in Kingdom's Edge"],
+    "SOUL_MASTER_DEFEAT": ["Illumination", "Defeat the Soul Master"],
+    "DREAM_SOUL_MASTER_DEFEAT": ["Mortality", "Defeat the Soul Tyrant"],
+    "BROKEN_VESSEL": ["Release", "Defeat the Broken Vessel"],
+    "DREAM_BROKEN_VESSEL": ["Peace", "Defeat the Lost Kin"],
+    "DUNG_DEFENDER": ["Honour", "Defeat the Dung Defender"],
+    "WHITE_DEFENDER": ["Memory", "Defeat White Defender"],
+    "MANTIS_LORDS": ["Respect", "Defeat the Mantis Lords"],
+    "COLLECTOR": ["Obsession", "Defeat the Collector"],
+    "TRAITOR_LORD": ["Execution", "Defeat the Traitor Lord"],
+    "GRIMM": ["Grand Performance", "Defeat Troupe Leader Grimm"],
+    "NIGHTMARE_GRIMM": ["Ritual", "Defeat the Nightmare King and complete the Ritual"],
+    "ZOTE": ["Rivalry", "Defeat Zote in the Colosseum of Fools"],
+    "GREY_PRINCE": ["Dark Romance", "Defeat Grey Prince Zote"],
+    "COLOSSEUM_1": ["Warrior", "Complete the Trial of the Warrior"],
+    "COLOSSEUM_2": ["Conqueror", "Complete the Trial of the Conqueror"],
+    "COLOSSEUM_3": ["Fool", "Complete the Trial of the Fool"]
+  },
+  "steamStory": {
+    "TEACHER": ["Teacher", "Destroy Monomon the Teacher"],
+    "WATCHER": ["Watcher", "Destroy Lurien the Watcher"],
+    "BEAST": ["Beast", "Destroy Herrah the Beast"],
+    "ENDING_A": ["The Hollow Knight", "Defeat the Hollow Knight and become the Vessel"],
+    "ENDING_B": ["Sealed Siblings", "Defeat the Hollow Knight with Hornet by your side"],
+    "ENDING_C": ["Dream No More", "Defeat the Radiance and consume the light"],
+    "VOID": ["Void", "Remember the past and unite the Abyss"]
+  },
+  "steamChoices": {
+    "NEGLECT": ["Neglect", "Leave Zote to die"],
+    "NAILSMITH_KILL": ["Purity", "Slay the Nailsmith with the Pure Nail"],
+    "NAILSMITH_SPARE": ["Happy Couple", "Allow the Nailsmith to find a new calling"],
+    "QUIRREL_EPILOGUE": ["Witness", "Spend a final moment with Quirrel"],
+    "MOURNER": ["Solace", "Bring peace to the Grey Mourner"],
+    "MR_MUSHROOM": ["Passing of the Age", "Aid the Herald in moving on"],
+    "BANISHMENT": ["Banishment", "Banish the Grimm Troupe from Hallownest"]
+  },
+  "steamGodhome": {
+    "PANTHEON1": ["Brotherhood", "Complete the Pantheon of the Master"],
+    "PANTHEON2": ["Inspiration", "Complete the Pantheon of the Painter"],
+    "PANTHEON3": ["Focus", "Complete the Pantheon of the Sage"],
+    "PANTHEON4": ["Soul & Shade", "Complete the Pantheon of the Knight"],
+    "ENDINGD": ["Embrace the Void", "Ascend the Pantheon of Hallownest and take your place at its peak"]
+  },
+  "steamChallenges": {
+    "COMPLETION": ["Completion", "Achieve 100% game completion and finish the game"],
+    "COMPLETIONGG": ["Pure Completion", "Achieve 112% game completion and finish the game."],
+    "SPEEDRUN_1": ["Speedrun 1", "Complete the game in under 10 hours"],
+    "SPEEDRUN_2": ["Speedrun 2", "Complete the game in under 5 hours"],
+    "SPEED_COMPLETION": ["Speed Completion", "Achieve 100% game completion and finish the game in under 20 hours"],
+    "STEELSOUL": ["Steel Soul", "Finish the game in Steel Soul mode"],
+    "STEELSOUL_COMPLETION": ["Steel Heart", "Achieve 100% game completion and finish the game in Steel Soul mode"]
   }
 }

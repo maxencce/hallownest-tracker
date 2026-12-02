@@ -12,7 +12,8 @@ export const SECTION_ICON = {
   achievementsBosses: 'end_a', achievementsCollectibles: 'it_journalhunter', achievementsWorldInteractions: 'it_mushroom',
   huntersJournal: 'it_journalhunter', huntersJournalOptional: 'journal/HunterMark', pantheonOfTheMaster: 'gg_nailmasters',
   pantheonOfTheArtist: 'gg_paint', pantheonOfTheSage: 'gg_sly', pantheonOfTheKnight: 'gg_pure', pantheonOfHallownest: 'end_d',
-  hallOfGods: 'gg_voididol', godhomeStatistics: 'gg_mask',
+  hallOfGods: 'gg_voididol', godhomeStatistics: 'gg_mask', steamCollection: 'it_charm', steamBosses: 'b_falseknight', steamStory: 'end_a',
+  steamChoices: 'npc_nailsmith', steamGodhome: 'gg_mask', steamChallenges: 'pct100',
 };
 
 const KEY_ICON = {
@@ -48,9 +49,22 @@ const KEY_ICON = {
   jijiDoorUnlocked: 'npc_jiji', nightmareLanternLit: 'pin_grimm', godseekerUnlocked: 'npc_godseeker', blueVineDoor: 'pin_lifeblood',
 };
 
+// Succès Steam : l'image de ce qu'ils récompensent. Ceux qui suivent un autre élément (c.p.ref) prennent son icône.
+const STEAM_ICON = {
+  CHARMED: 'it_charm', ENCHANTED: 'it_charm', PROTECTED: 'it_mask', MASKED: 'it_mask', SOULFUL: 'it_vessel', WORLDSOUL: 'it_vessel',
+  ATTUNEMENT: 'it_essence', GRUBFRIEND: 'pin_grub', METAMORPHOSIS: 'pin_grub', STAG_STATION_HALF: 'pin_stag', HUNTER_1: 'it_journalhunter',
+  HUNTER_2: 'journal/HunterMark', FK_DEFEAT: 'b_falseknight', HORNET_1: 'b_hornet', HORNET_2: 'b_hornet2', SOUL_MASTER_DEFEAT: 'b_magelord',
+  BROKEN_VESSEL: 'b_brokenvessel', DUNG_DEFENDER: 'b_dung', WHITE_DEFENDER: 'b_whitedef', MANTIS_LORDS: 'b_mantis', COLLECTOR: 'b_collector',
+  TRAITOR_LORD: 'b_traitor', NIGHTMARE_GRIMM: 'journal/NightmareGrimm', ZOTE: 'b_zote', GREY_PRINCE: 'b_greyprince', ENDING_A: 'end_a',
+  ENDING_B: 'end_b', ENDING_C: 'end_c', VOID: 'voidheart', ENDINGD: 'end_d', NEGLECT: 'journal/Zote', NAILSMITH_KILL: 'nail4',
+  NAILSMITH_SPARE: 'npc_nailsmith', MR_MUSHROOM: 'it_mushroom', BANISHMENT: 'pin_grimm', COMPLETION: 'pct100', COMPLETIONGG: 'pct_pure',
+  SPEEDRUN_1: 'ab_dash', SPEEDRUN_2: 'ab_shade', SPEED_COMPLETION: 'pct100', STEELSOUL: 'pin_shade', STEELSOUL_COMPLETION: 'pin_shade',
+};
+
 export const npcIcon = entry => (entry.npc ? `npc_${entry.npc}` : null);
 
 export function entryIcon(section, entry, sectionSize) {
+  if (entry.c?.t === 'steam') return STEAM_ICON[entry.k] ?? KEY_ICON[entry.c.p?.ref] ?? SECTION_ICON[section];
   if (KEY_ICON[entry.k]) return KEY_ICON[entry.k];
   const charm = /^gotCharm_(\d+)$/.exec(entry.k);
   if (charm) return `charms/${charm[1]}`;

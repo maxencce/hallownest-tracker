@@ -291,5 +291,22 @@
   "req.voidheart": "{VOID_HEART}",
   "req.p4": "{PANTHEON4}",
   "story.title": "Endings",
-  "story.label": "Game endings: {list}"
+  "story.label": "Game endings: {list}",
+  "group.steam": "Steam achievements",
+  "section.steamCollection": "Achievements: collection",
+  "section.steamBosses": "Achievements: bosses",
+  "section.steamStory": "Achievements: story",
+  "section.steamChoices": "Achievements: choices and quests",
+  "section.steamGodhome": "Achievements: {GODHOME}",
+  "section.steamChallenges": "Achievements: challenges",
+  "detail.noSteam": "Steam achievements not found on this PC",
+  "detail.seeHunter": "Journal complete: visit the {HUNTER}",
+  "detail.newRunZoteLost": "New run: {J_ZOTE} not saved here",
+  "detail.newRunZoteSaved": "New run: {J_ZOTE} saved here",
+  "detail.newRunSpared": "New run: {NAILSMITH} spared here",
+  "detail.newRunKilled": "New run: {NAILSMITH} killed here",
+  "detail.newRunBanished": "New run: Troupe banished here",
+  "detail.newRunRitual": "New run: Ritual completed here",
+  "detail.newRunTime": "New run: over {n} h played here",
+  "detail.newRunSteelSoul": "New run in {STEEL_SOUL} mode"
 }

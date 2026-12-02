@@ -17,9 +17,10 @@ Le navigateur s'ouvre sur http://localhost:4112. Laisse la fenêtre ouverte pend
 - Le pourcentage recalculé depuis la sauvegarde, et celui que le jeu affiche.
 - Le **prochain objectif conseillé** : le plus facile parmi ce qui est faisable tout de suite. Les achats chez un même PNJ sont regroupés.
 - Ce qui est bloqué et pourquoi, des conseils de ressources, le plan Essence, les capacités manquantes.
-- 1035 éléments en 6 onglets : 112 %, collection, secrets, boss, journal du chasseur, Maison des Dieux.
+- 1102 éléments en 8 onglets : 112 %, collection, secrets, boss, journal du chasseur, Maison des Dieux, fins, succès Steam.
 - Clique un élément pour ouvrir sa fiche : où il est, ce qui le bloque, et la carte du [Hollow Knight Wiki](https://hollowknight.wiki) (Internet requis).
 - **Autour de toi** : ce qu'il reste dans ta zone actuelle, en un clic. `/` pour chercher, flèches pour parcourir.
+- **Succès Steam** : les 63 succès de ton compte Steam, lus dans le client Steam de ton ordinateur, avec ta progression d'après la sauvegarde et ceux qui demandent une nouvelle partie.
 - Français et anglais, avec les noms officiels du jeu.
 - Les icônes du jeu, lues dans ta propre copie au premier lancement (quelques secondes). Si le jeu n'est pas trouvé, la page demande son dossier ou son `.exe`. Elles ne sont pas distribuées ici.
 
@@ -27,7 +28,7 @@ Le navigateur s'ouvre sur http://localhost:4112. Laisse la fenêtre ouverte pend
 
 - Lecture seule : le tracker n'écrit jamais dans le dossier de sauvegarde.
 - Il n'écoute que sur ton ordinateur (`127.0.0.1`) et n'envoie rien. Les seules requêtes sortantes cherchent les pages et images du wiki, quand tu ouvres un élément ou une carte.
-- Le dossier du jeu est seulement lu. Les icônes et les résultats du wiki sont gardés dans le dossier de cache de ton utilisateur.
+- Le dossier du jeu et les fichiers de succès de Steam (`Steam/appcache/stats`) sont seulement lus. Les icônes et les résultats du wiki sont gardés dans le dossier de cache de ton utilisateur.
 
 Le jeu enregistre au banc, en quittant et après certains événements : le tracker suit ce rythme.
 

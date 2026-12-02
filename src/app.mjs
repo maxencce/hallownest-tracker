@@ -10,6 +10,7 @@ import { createStaticHandler } from './http/static-files.mjs';
 import { browseForGame, canBrowse } from './platform/file-dialog.mjs';
 import { SaveRepository } from './save/repository.mjs';
 import { watchSaves } from './save/watcher.mjs';
+import { SteamAchievements } from './steam/achievements.mjs';
 import { Settings } from './settings.mjs';
 import { TrackerService } from './tracker/tracker-service.mjs';
 import { WikiCache } from './wiki/cache.mjs';
@@ -23,7 +24,8 @@ const log = text => console.log(`[${new Date().toLocaleTimeString('fr-FR')}] ${t
 export function createApp(config) {
   const saves = new SaveRepository(config.saveDir);
   const catalog = new CatalogStore(config.dataDir);
-  const tracker = new TrackerService({ saves, catalog });
+  const achievements = new SteamAchievements();
+  const tracker = new TrackerService({ saves, catalog, achievements });
   const wiki = new WikiService({ cache: new WikiCache(config.cacheFile), fetchPage });
   const events = new EventHub();
   const icons = new IconStore(config.iconDir);
@@ -50,7 +52,14 @@ export function createApp(config) {
   });
 
   const page = createPageWatcher(config.publicDir);
+  let steamSignature = achievements.signature();
   const refresh = setInterval(() => {
+    const steam = achievements.signature();
+    if (steam !== steamSignature) {
+      steamSignature = steam;
+      events.broadcast('update');
+      log('Succès Steam mis à jour');
+    }
     const dataChanged = catalog.refresh(), pageChanged = page.hasChanged();
     if (dataChanged) tracker.invalidate();
     if (!dataChanged && !pageChanged) return;

@@ -291,5 +291,22 @@
   "req.voidheart": "{VOID_HEART}",
   "req.p4": "{PANTHEON4}",
   "story.title": "Fins",
-  "story.label": "Fins du jeu : {list}"
+  "story.label": "Fins du jeu : {list}",
+  "group.steam": "Succès Steam",
+  "section.steamCollection": "Succès : collection",
+  "section.steamBosses": "Succès : boss",
+  "section.steamStory": "Succès : histoire",
+  "section.steamChoices": "Succès : choix et quêtes",
+  "section.steamGodhome": "Succès : {GODHOME}",
+  "section.steamChallenges": "Succès : défis",
+  "detail.noSteam": "Succès Steam introuvables sur ce PC",
+  "detail.seeHunter": "Journal complet : va voir le {HUNTER}",
+  "detail.newRunZoteLost": "Nouvelle partie : {J_ZOTE} non sauvé ici",
+  "detail.newRunZoteSaved": "Nouvelle partie : {J_ZOTE} sauvé ici",
+  "detail.newRunSpared": "Nouvelle partie : {NAILSMITH} épargné ici",
+  "detail.newRunKilled": "Nouvelle partie : {NAILSMITH} tué ici",
+  "detail.newRunBanished": "Nouvelle partie : troupe bannie ici",
+  "detail.newRunRitual": "Nouvelle partie : rituel accompli ici",
+  "detail.newRunTime": "Nouvelle partie : plus de {n} h de jeu ici",
+  "detail.newRunSteelSoul": "Nouvelle partie en mode {STEEL_SOUL}"
 }

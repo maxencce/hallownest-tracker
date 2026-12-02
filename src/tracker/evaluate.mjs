@@ -7,27 +7,30 @@ import { applyDetails } from './details.mjs';
 import { essencePlan } from './essence.mjs';
 import { computeStats } from './stats.mjs';
 
-function createContext(save) {
+function createContext(save, steam) {
   const pd = save.playerData, scene = save.sceneData ?? {};
   return {
     pd,
     items: new Set((scene.persistentBoolItems ?? []).filter(i => i.activated).map(i => `${i.sceneName}|${i.id}`)),
     rocks: new Map((scene.geoRocks ?? []).map(r => [`${r.sceneName}|${r.id}`, r.hitsLeft])),
     statusOf: {}, // statut par clé, pour les éléments qui renvoient à un autre
+    res: {}, // sections déjà évaluées
+    steam, // succès Steam obtenus (Set), ou null si Steam est introuvable
   };
 }
 
 function evaluateSections(ctx, catalog) {
-  const res = {};
+  const { res } = ctx;
   for (const [name, section] of Object.entries(catalog.sections)) {
     res[name] = section.entries.map(entry => (ctx.statusOf[entry.k] = runCheck(ctx, entry)));
   }
   return res;
 }
 
-export function evaluate(save, catalog) {
+/** steam : noms des succès Steam obtenus, ou null si on ne les connaît pas. */
+export function evaluate(save, catalog, steam = null) {
   if (!save?.playerData) throw new Error('sauvegarde non reconnue');
-  const ctx = createContext(save);
+  const ctx = createContext(save, steam);
   const res = evaluateSections(ctx, catalog);
   applyDetails(ctx.pd, catalog, res);
   const { pct, sectionPct } = computeCompletion(catalog, res);
