@@ -1199,7 +1199,7 @@
       {"k":"NAILSMITH_SPARE","c":{"t":"steam","a":"NAILSMITH_SPARE","p":{"t":"fn","n":"happyCouple"}},"w":"Nailsmith"},
       {"k":"QUIRREL_EPILOGUE","c":{"t":"steam","a":"QUIRREL_EPILOGUE","p":{"t":"same","ref":"quirrelEpilogueCompleted"}},"w":"Quirrel"},
       {"k":"MOURNER","c":{"t":"steam","a":"MOURNER","p":{"t":"same","ref":"xunRewardGiven"}},"w":"Grey_Mourner"},
-      {"k":"MR_MUSHROOM","c":{"t":"steam","a":"MR_MUSHROOM","p":{"t":"fn","n":"mushroom"}},"w":"Mr._Mushroom"},
+      {"k":"MR_MUSHROOM","c":{"t":"steam","a":"MR_MUSHROOM","p":{"t":"fn","n":"mushroom"}},"w":"Mister_Mushroom"},
       {"k":"BANISHMENT","c":{"t":"steam","a":"BANISHMENT","p":{"t":"fn","n":"banishment"}},"w":"Brumm"}
     ] },
     "steamGodhome": { "pct": 0, "entries": [
@@ -1215,8 +1215,8 @@
       {"k":"SPEEDRUN_1","c":{"t":"steam","a":"SPEEDRUN_1","p":{"t":"fn","n":"timeLimit","h":10}},"w":"Achievements"},
       {"k":"SPEEDRUN_2","c":{"t":"steam","a":"SPEEDRUN_2","p":{"t":"fn","n":"timeLimit","h":5}},"w":"Achievements"},
       {"k":"SPEED_COMPLETION","c":{"t":"steam","a":"SPEED_COMPLETION","p":{"t":"fn","n":"timeLimit","h":20}},"w":"Achievements"},
-      {"k":"STEELSOUL","c":{"t":"steam","a":"STEELSOUL","p":{"t":"fn","n":"steelSoul"}},"w":"Steel_Soul"},
-      {"k":"STEELSOUL_COMPLETION","c":{"t":"steam","a":"STEELSOUL_COMPLETION","p":{"t":"fn","n":"steelSoul"}},"w":"Steel_Soul"}
+      {"k":"STEELSOUL","c":{"t":"steam","a":"STEELSOUL","p":{"t":"fn","n":"steelSoul"}},"w":"Steel_Soul_Mode"},
+      {"k":"STEELSOUL_COMPLETION","c":{"t":"steam","a":"STEELSOUL_COMPLETION","p":{"t":"fn","n":"steelSoul"}},"w":"Steel_Soul_Mode"}
     ] }
   }
 }
