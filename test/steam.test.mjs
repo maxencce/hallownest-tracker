@@ -72,6 +72,10 @@ test('succès Steam : Steam fait foi, la sauvegarde dit où en est la partie', (
   assert.deepEqual(steamStatus({ ...pd, charmsOwned: 20 }, null, 'ENCHANTED')[0], 'done');
   assert.deepEqual(steamStatus(pd, null, 'SPEEDRUN_1')[0], 'na');
   assert.deepEqual(steamStatus(pd, null, 'ENDING_B'), ['na', { m: 'detail.noSteam' }]);
+  // Négligence : Zote ne meurt qu'à Vertchemin.
+  assert.deepEqual(steamStatus({ zoteRescuedBuzzer: true, zoteTrappedDeepnest: true }, new Set(), 'NEGLECT'), ['todo', { m: 'detail.newRunZoteSaved' }]);
+  assert.deepEqual(steamStatus({ zoteRescuedBuzzer: false }, new Set(), 'NEGLECT'), ['todo']);
+  assert.deepEqual(steamStatus({ zoteDead: true }, null, 'NEGLECT'), ['done']);
 });
 
 test('succès Steam : chaque succès du jeu a sa ligne, une seule fois', () => {

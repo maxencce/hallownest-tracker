@@ -53,7 +53,8 @@ const SPECIAL = {
   },
   neglect({ pd }) {
     if (pd.zoteDead) return [DONE];
-    return pd.zoteRescuedDeepnest || pd.killedZote ? [NA, msg('detail.newRunZoteSaved')] : [TODO];
+    // Il ne meurt qu'à Vertchemin : une fois sauvé là, le laisser dans le Nid-profond ne le tue pas.
+    return pd.zoteRescuedBuzzer ? [NA, msg('detail.newRunZoteSaved')] : [TODO];
   },
   purity({ pd }) {
     if (pd.nailsmithKilled) return [DONE];
